@@ -11,7 +11,7 @@ export async function drawCard(d, stamp){
   x.fillStyle=rg;x.fillRect(0,0,W,900);
   x.textAlign="center";
   x.fillStyle="#ffc650";x.font="800 64px 'Baloo Da 2','Hind Siliguri',sans-serif";
-  x.fillText("কি খেলবি? বেডবেটন?",W/2,150);
+  x.fillText("পাড়ার ক্রিকেট",W/2,150);
   x.fillStyle="#fff2d6";x.font="800 110px 'Baloo Da 2','Hind Siliguri',sans-serif";
   x.fillText(d.win?"জিতছি রে!":"হাইরা গেছি!",W/2,330);
   const my=(d.myScore||d.score||[0,0]);
@@ -24,9 +24,9 @@ export async function drawCard(d, stamp){
   x.fillText("বনাম  "+names(d.losers),W/2,750);
   x.font="600 44px 'Hind Siliguri',sans-serif";x.fillStyle="#fff2d6";
   const stats=[];
-  if(d.longest)stats.push("সেরা rally "+bn(d.longest));
-  if(d.smashes)stats.push("সেম্শ "+bn(d.smashes));
-  if(d.fastest)stats.push("জোর "+bn(d.fastest)+" km/h");
+  if(d.longest)stats.push("সেরা দান "+bn(d.longest)+" বল");
+  if(d.smashes)stats.push("ছক্কা "+bn(d.smashes));
+  if(d.fastest)stats.push("জোর "+bn(d.fastest)+" কিমি/ঘণ্টা");
   if(stats.length)x.fillText(stats.join("  ·  "),W/2,860);
   if(d.career&&d.career.played){
     x.font="700 44px 'Hind Siliguri',sans-serif";x.fillStyle="#ffc650";
