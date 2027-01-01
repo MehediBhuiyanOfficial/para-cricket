@@ -31,10 +31,10 @@
     <link rel="icon" href="./icon-para-cricket-20270102.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icon-para-cricket-180-20270102.png" />
     <link rel="manifest" href="./manifest-para-cricket-20270102.webmanifest" />
-    <script type="module" crossorigin src="./assets/index-para-courtfix-20270101.js?v=para-bowl-fix-20270102"></script>
+    <script type="module" crossorigin src="./assets/index-para-courtfix-20270101.js?v=para-rules-rebuild-20270102"></script>
     <link rel="modulepreload" crossorigin href="./assets/peer-C56cfVkN.js" />
     <link rel="modulepreload" crossorigin href="./assets/three-BJ6mJbQQ.js" />
-    <link rel="stylesheet" crossorigin href="./assets/index-para-courtfix-20270101.css?v=para-bowl-fix-20270102" />
+    <link rel="stylesheet" crossorigin href="./assets/index-para-courtfix-20270101.css?v=para-rules-rebuild-20270102" />
   </head>
   <body>
     <canvas id="view" aria-label="পাড়ার ক্রিকেট খেলার মাঠ"></canvas>
@@ -121,7 +121,7 @@
       </header>
       <div class="panel loading">
         <p id="load-text" role="status">মাঠ ঝাড়ু দিতেছি...</p>
-        <p id="build-stamp" style="opacity:.65;font-size:.8em">build ২০২৭-০১-০২-para-bowl-fix</p>
+        <p id="build-stamp" style="opacity:.65;font-size:.8em">build ২০২৭-০১-০২-para-rules-rebuild</p>
         <div
           class="bar"
           role="progressbar"
@@ -566,7 +566,7 @@
           <p>
             Power একদম ভরলে <b>নো-বল</b>: ব্যাটার +১ রান, বলটা গণনা হয় না,
             পরের বল <b>ফ্রি হিট</b>। সাদা ওয়াইড-লাইনের বাইরে বল গেলে
-            <b>ওয়াইড</b>: +১ রান, বল গণনা হয় না। ফ্রি হিটে বোল্ড/ক্যাচে
+            <b>ওয়াইড</b>: +১ রান, বল গণনা হয় না। নো-বলে চার/ছক্কা হইলে অতিরিক্ত ১সহই গণনা হয়। ফ্রি হিটে বোল্ড/ক্যাচে
             আউট হয় না — কিন্তু <b>রান আউট তখনও হয়</b>, তাই ফিল্ডারের দিকে
             ঠেলে রান নেওয়ার চেষ্টা কইরো না।
           </p>
@@ -575,8 +575,8 @@
           <h3>ব্যাটিং — তোর শট</h3>
           <p>
             ব্যাটিংয়ের বাটন: <b>ডিফেন্স</b> = ঠেকাইয়া খেলা, সাধারণত ০/১ রান,
-            সবচেয়ে নিরাপদ; <b>ড্রাইভ</b> = মাটি ঘেঁষে শট, গ্যাপ পাইলে ১/২,
-            রোপ পার হইলে চার; <b>বড় শট</b> = হাওয়ায় মারার চেষ্টা, ঠিকমতো
+            সবচেয়ে নিরাপদ, বাউন্ডারি হয় না; <b>ড্রাইভ</b> = মাটি ঘেঁষে শট, গ্যাপ পাইলে ১/২,
+            রোপ পার হইলে চার, ছক্কা হয় না; <b>বড় শট</b> = হাওয়ায় মারার চেষ্টা, ঠিকমতো
             লাগলে ছক্কা, ভুল টাইমিংয়ে ক্যাচের ঝুঁকি সবচেয়ে বেশি।
           </p>
           <p>

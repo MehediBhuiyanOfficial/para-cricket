@@ -85,7 +85,7 @@ import {
     fetch(e.href, n);
   }
 })();
-var BUILD_STAMP = `build ২০২৭-০১-০২-para-bowl-fix`;
+var BUILD_STAMP = `build ২০২৭-০১-০২-para-rules-rebuild`;
 var _t = `para-cricket:`, _tOld = `bedbeton:`,
   S = {
     get(e) {
@@ -922,7 +922,7 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
     slogSpeed: 40,
     onlinePace: 0.78,
     rallySpeedup: { each: 0.016, shots: 20 },
-    roofChance: 0.006,
+    roofChance: 0,
     remoteGrace: 0.38,
     loadShedding: { firstAfter: 45, every: 80, lasts: 6.5 },
     ammuCalls: {
@@ -1202,12 +1202,7 @@ var ir = class {
         !this.quiet &&
         (s.hit(e),
         t === i.me && gn(e === `slog` ? 38 : 12),
-        e === `slog` &&
-          (this.announce(k.slog[n % k.slog.length], !1),
-          o.flash(),
-          a.rig.bump(0.45),
-          a.rig.punch(),
-          Math.random() < 0.35 && this.comment(`slog`, 0.9)),
+        e === `slog` && (o.flash(), a.rig.bump(0.45), a.rig.punch()),
         i.shots === 14 && this.comment(`long`),
         i.me && t.team !== i.me.team && this.tips < 3)
       ) {
@@ -1225,11 +1220,11 @@ var ir = class {
     point(e, t, note) {
       let { m: n, world: r, audio: i } = this;
       this.hud.myBowl(!1);
-      let big = [`four`, `six`, `bowled`, `caught`, `runout`, `wicket`].includes(t);
+      let big = [`four`, `six`, `noball-four`, `noball-six`, `bowled`, `caught`, `runout`, `wicket`].includes(t);
       if (big && !n.demo) r.cheer([`bowled`, `caught`, `runout`, `wicket`].includes(t));
       if (!n.demo) {
-        if (t === `six`) i.crowd(1.25);
-        else if (t === `four`) i.crowd(1);
+        if (t === `six` || t === `noball-six`) i.crowd(1.25);
+        else if (t === `four` || t === `noball-four`) i.crowd(1);
         else if ([`bowled`, `caught`, `runout`, `wicket`].includes(t))
           (i.wicket(), i.crowd(0.75));
         else if (t === `wide` || t === `noball`) i.whistle();
@@ -1244,7 +1239,7 @@ var ir = class {
         o = k.result;
       if (
         (this.announce(
-          ({wide:`ওয়াইড! +১`,noball:`নো-বল! ফ্রি হিট`,four:`চার!`,six:`ছক্কা!`,wicket:`উইকেট!`,bowled:`বোল্ড!`,caught:`ক্যাচ আউট!`,runout:`রান আউট!`,dot:`ডট বল`,runs:`রান!`,runs1:`১ রান`,runs2:`২ রান`,over:`ওভার শেষ`,innings:`ইনিংস শেষ`}[t]||(t === `in`
+          ({wide:`ওয়াইড! +১`,noball:`নো-বল! ফ্রি হিট`,"noball-four":`নো-বল + চার!`,"noball-six":`নো-বল + ছক্কা!`,four:`চার!`,six:`ছক্কা!`,wicket:`উইকেট!`,bowled:`বোল্ড!`,caught:`ক্যাচ আউট!`,runout:`রান আউট!`,dot:`ডট বল`,runs:`রান!`,runs1:`১ রান`,runs2:`২ রান`,over:`ওভার শেষ`,innings:`ইনিংস শেষ`}[t]||(t === `in`
             ? a
               ? o.win
               : o.lose
@@ -1270,7 +1265,7 @@ var ir = class {
       (big || i.claps(a ? 0.45 : 0.2),
           Math.random() < 0.7 &&
             this.comment(
-              { four: `in`, six: `slog`, bowled: `net`, caught: `out`,
+              { four: `in`, six: `slog`, "noball-four": `in`, "noball-six": `slog`, bowled: `net`, caught: `out`,
                 runout: `out`, wide: `bowl`, noball: `bowl`,
                 dot: `in`, runs1: `in`, runs2: `in` }[t] || `in`,
               1.1,
@@ -1712,7 +1707,7 @@ function mi(e) {
             bowl: t.bowl === !0,
             spin: li(t.spin, -1, 1),
             quality: li(t.quality, 0, 1) || 0.75,
-            roof: t.roof === !0,
+            roof: t.roof === !0, delivery: t.delivery ? { wide: t.delivery.wide === !0, noball: t.delivery.noball === !0 } : null,
             word: R(t.word, 0, 999),
           };
     }
@@ -2710,7 +2705,7 @@ function uo(e, t, n, r) {
   return a;
 }
 var fo = {
-  clear: () => 0.52,
+  clear: () => 0.18,
   drop: () => 0.16,
   bowlLong: () => -0.03,
   bowlShort: () => 0.1,
@@ -2723,7 +2718,7 @@ function po(e, t, n, r, i, a) {
   // Aim at first landing only; no net to clear in cricket.
   let o = t - e[0], s = n - e[2], c = Math.max(0.1, Math.hypot(o, s)), u = e[1];
   let f = r === `slog` ? 0.34 : r === `drive` ? 0.1 : fo[r](u > 1.7);
-  let p = r === `slog` || r === `drive` ? Math.max(i, uo(u, c, f, c)) : uo(u, c, f, c);
+  let p = uo(u, c, f, c);
   p = Math.min(p, 42);
   let m = (Math.cos(f) * p) / c;
   return [o * m, Math.sin(f) * p, s * m];
@@ -3138,87 +3133,88 @@ var paraFieldHomes = (bowling) => {
     });
   },
   // One delivery -> runs/extra/legal/wicket/why/freeHit(next ball).
-  // o: {bowl, kind, end:[x,y,z] first bounce, delivery:{wide,noball},
-  //     freeHit, bowling, players:[[x,z] fielding team], flightTime,
-  //     quality: 0..1 contact timing (1 = middled, low = mistimed)}
+  // Bowl: end is first bounce. Wide is judged by the line at the
+  // stumps (o.stumpX when supplied, else bounce line); bowled only
+  // when a missed straight ball is full enough to hit the stumps.
+  // Shot: kind drop=defence, clear/drive=drive, slog=big shot.
+  // Boundary always beats catch. Defence never boundaries/run-outs.
   paraOutcome = (o) => {
     let runs = 0, extra = 0, legal = !0, wicket = !1, why = `dot`,
-      freeHit = !!o.freeHit, near = 1 / 0;
+      freeHit = !!o.freeHit, near = 1 / 0, attempted = 0;
     if (o.bowl) {
+      let lineX = Math.abs(o.stumpX ?? o.end[0]),
+        depth = Math.abs(o.end[2]);
       if (o.delivery?.noball) {
         extra = 1; legal = !1; why = `noball`; freeHit = !0;
-      } else if (Math.abs(o.end[0]) > 0.95) { // wide lines at x=+-0.95
+      } else if (lineX > 0.95) {
         extra = 1; legal = !1; why = `wide`; // free hit carries over a wide
-      } else if (Math.abs(o.end[0]) <= 0.34 && Math.abs(o.end[2]) >= 3.5) {
+      } else if (lineX <= 0.32 && depth >= 3.9) {
         wicket = !freeHit; why = freeHit ? `dot` : `bowled`; freeHit = !1;
       } else {
         why = `dot`; freeHit = !1;
       }
-    } else {
-      let depth = Math.abs(o.end[2]), wideShot = Math.abs(o.end[0]),
-        q = o.quality ?? 0.75;
-      // Timing decides: a mistimed swing cannot reach the boundary.
-      // q<0.3 edge/dot, q<0.55 only 1-2, boundary needs middled contact.
-      if (q < 0.3) {
-        runs = o.kind === `drop` ? 0 : q < 0.16 ? 0 : 1;
-      } else if (q < 0.55) {
-        runs = o.kind === `drop` ? 1 : depth > 4.2 || wideShot > 2.4 ? 2 : 1;
-      } else {
-        // Boundary = the visible rope ellipse (x/4.45, z/7.95).
-        // First landing beyond it: lofted (slog/clear) = six, flat
-        // drive = four. Bounce inside but roll (o.rollEnd) across
-        // the rope = four. Inside the rope caps at two.
-        let rope = (p) => Math.hypot(p[0] / 4.45, p[2] / 7.95),
-          over = rope(o.end) >= 1,
-          rolled = !over && o.rollEnd && rope(o.rollEnd) >= 1;
-        runs = over
-          ? (o.kind === `slog` || o.kind === `clear`) && q > 0.6 ? 6 : 4
-          : rolled ? 4
-          : o.kind === `drop` ? 1
-          : depth > 4.2 || wideShot > 2.4 ? 2 : 1;
-      }
-      why = runs === 6 ? `six` : runs === 4 ? `four` : runs === 2 ? `runs2` : runs === 1 ? `runs1` : `dot`;
-      let spots = [...paraFielderSpots(o.bowling, o.end, o.flightTime), ...(o.players || [])],
-        homes = [...paraFieldHomes(o.bowling), ...(o.players || [])];
-      near = Math.min(...spots.map((q) => Math.hypot(q[0] - o.end[0], q[1] - o.end[2])));
-      // Catch = hit (nearly) straight to a fielder: on this tiny para
-      // field a full chase to the landing spot would catch everything,
-      // so chasers mainly create run-out pressure after the bounce.
-      let nearHome = Math.min(...homes.map((q) => Math.hypot(q[0] - o.end[0], q[1] - o.end[2]))),
-        lofted = q >= 0.3 && (o.kind === `clear` || o.kind === `drive` || (o.kind === `slog` && runs === 4));
-      // A boundary is never a catch: four/six beats any fielder
-      // standing near the rope (four must announce as four).
-      if (!freeHit && runs < 4 && lofted && nearHome < 0.58) {
-        wicket = !0; why = `caught`; runs = 0;
-      } else if (
-        !(freeHit && lofted && nearHome < 0.58) &&
-        o.kind !== `drop` &&
-        ((runs === 2 && near < 0.48) || (runs === 1 && near < 0.42))
-      ) {
-        wicket = !0; why = `runout`; runs = Math.max(0, runs - 1);
-      }
-      if (o.delivery?.noball) {
-        // Hit off a no-ball: +1 extra, ball does not count, next is a
-        // free hit; only run-out can dismiss (caught/bowled cannot).
-        extra = 1; legal = !1; freeHit = !0;
-        if (why === `caught`) { wicket = !1; runs = 0; why = `noball`; }
-        else if (runs < 4 && why !== `runout`) why = `noball`;
-      } else {
-        freeHit = !1;
-      }
+      return { runs, extra, legal, wicket, why, freeHit, near, attempted };
     }
-    return { runs, extra, legal, wicket, why, freeHit, near };
+    let depth = Math.abs(o.end[2]), wideShot = Math.abs(o.end[0]),
+      q = Math.max(0, Math.min(1, o.quality ?? 0.75)),
+      rope = (p) => Math.hypot(p[0] / 4.45, p[2] / 7.95),
+      over = rope(o.end) >= 1,
+      rolled = !over && o.rollEnd && rope(o.rollEnd) >= 1,
+      gap = depth > 4.2 || wideShot > 2.4;
+    if (o.kind === `drop`) {
+      // Defence: kill the ball. Middled = safe single into a gap or
+      // dot straight to a fielder; mistimed = dot. No boundary.
+      runs = q >= 0.45 && gap ? 1 : 0;
+    } else if (over) {
+      runs = o.kind === `slog` && q > 0.55 ? 6 : 4;
+    } else if (rolled) {
+      runs = 4;
+    } else if (q < 0.3) {
+      runs = q < 0.16 ? 0 : 1; // edge / nurdle
+    } else if (q < 0.55) {
+      runs = gap ? 2 : 1;
+    } else {
+      runs = gap ? 2 : 1;
+    }
+    attempted = runs;
+    why = runs === 6 ? `six` : runs === 4 ? `four` : runs === 2 ? `runs2` : runs === 1 ? `runs1` : `dot`;
+    let spots = [...paraFielderSpots(o.bowling, o.end, o.flightTime), ...(o.players || [])],
+      homes = [...paraFieldHomes(o.bowling), ...(o.players || [])];
+    near = Math.min(...spots.map((p) => Math.hypot(p[0] - o.end[0], p[1] - o.end[2])));
+    let nearHome = Math.min(...homes.map((p) => Math.hypot(p[0] - o.end[0], p[1] - o.end[2]))),
+      // Only an airborne mistimed/big shot can be caught. A middled
+      // drive along the ground and a defence cannot.
+      lofted = o.kind === `slog` ? !0 : o.kind === `clear` || o.kind === `drive` ? q < 0.62 : !1,
+      caughtBall = runs < 4 && lofted && nearHome < 0.58;
+    if (caughtBall && !freeHit && !o.delivery?.noball) {
+      wicket = !0; why = `caught`; runs = 0; attempted = 0;
+    } else if (caughtBall) {
+      runs = 0; attempted = 0; why = o.delivery?.noball ? `noball` : `dot`;
+    } else if (
+      o.kind !== `drop` &&
+      ((attempted === 2 && near < 0.48) ||
+        (attempted === 1 && q < 0.55 && near < 0.34))
+    ) {
+      // Run-out only on a risky run: second run into a close fielder,
+      // or a mistimed quick single straight at one.
+      wicket = !0; why = `runout`; runs = Math.max(0, attempted - 1);
+    }
+    if (o.delivery?.noball) {
+      extra = 1; legal = !1; freeHit = !0;
+      if (runs >= 4) why = runs === 6 ? `noball-six` : `noball-four`;
+      else if (why !== `runout`) why = `noball`;
+    } else {
+      freeHit = !1;
+    }
+    return { runs, extra, legal, wicket, why, freeHit, near, attempted };
   },
   paraBn = (n) => String(n).replace(/\d/g, (d) => `০১২৩৪৫৬৭৮৯`[Number(d)]),
-  // Match state + outcome -> next state. Transition fields (innings,
-  // target, bowling, reset for Super Over) are applied by the referee
-  // after the point pause; score/wickets/balls apply immediately.
   paraMatchStep = (st, out) => {
     let bat = 1 - st.bowling,
       score = [...st.score], wickets = [...st.wickets], balls = [...st.balls],
       boundaries = [...(st.boundaries || [0, 0])];
     score[bat] += out.runs + out.extra;
-    if (out.why === `four` || out.why === `six`) boundaries[bat]++;
+    if ([`four`, `six`, `noball-four`, `noball-six`].includes(out.why)) boundaries[bat]++;
     if (out.wicket) wickets[bat]++;
     if (out.legal) balls[bat]++;
     let overDone = out.legal && balls[bat] > 0 && balls[bat] % 6 === 0,
@@ -3230,15 +3226,16 @@ var paraFieldHomes = (bowling) => {
         wicketLimit: st.wicketLimit, targetRuns: st.targetRuns,
         bowling: st.bowling, superOver: !!st.superOver, reset: !1,
         event: `bowl`, win: null, overDone, inningsDone, chaseWin,
-        strikeDelta: (out.runs % 2) + (overDone ? 1 : 0),
-        turnDelta: overDone ? 1 : 0,
-        note: overDone && !inningsDone && !chaseWin ? `ওভার শেষ!` : ``,
+        // Strike changes on completed odd runs and at over end.
+        // Extras alone do not cross the batters in this game.
+        strikeDelta: inningsDone || chaseWin ? 0 : (out.runs % 2) + (overDone ? 1 : 0) + (out.wicket ? 1 : 0),
+        turnDelta: overDone && !inningsDone && !chaseWin ? 1 : 0,
+        note: overDone && !inningsDone && !chaseWin ? `ওভার শেষ! বোলার বদল` : ``,
         bowlNote: ``,
       };
     if (chaseWin) {
       next.event = `over`; next.win = bat; next.freeHit = !1;
     } else if (!inningsDone) {
-      // same innings continues
     } else if (st.innings === 0) {
       next.innings = 1;
       next.targetRuns = score[bat] + 1;
@@ -3246,15 +3243,10 @@ var paraFieldHomes = (bowling) => {
       next.freeHit = !1;
       next.bowlNote = `ইনিংস শেষ! লক্ষ্য ${paraBn(next.targetRuns)} রান`;
     } else if (score[0] === score[1]) {
-      // Tie -> Super Over: 1 over, 2 wickets; tied again -> another one,
-      // first-batting side alternates.
       next.score = [0, 0]; next.wickets = [0, 0]; next.balls = [0, 0];
       next.boundaries = [0, 0]; next.reset = !0;
       next.innings = 0; next.oversLimit = 1; next.wicketLimit = 2;
       next.targetRuns = null; next.freeHit = !1;
-      // Team that batted second in the tied innings (bat) bats
-      // first in the Super Over, so the other side (st.bowling)
-      // bowls again; a repeat tie alternates the same way.
       next.bowling = st.bowling;
       next.bowlNote = st.superOver ? `আবার টাই! আরেক সুপার ওভার` : `টাই! সুপার ওভার`;
       next.superOver = !0;
@@ -3451,13 +3443,14 @@ var U = [0, 0, 0],
           V(c, c.t, U),
           s(0.25, U[2] * B(r.team) > 0 && U[1] < 1 ? `late` : void 0)
         );
-      if (l.off > a.window && !a.hold) return s(0.34, `early`);
-      if (-l.off > a.window) return s(0.3, `late`);
+      let win = a.window * (o === `drop` ? 1.45 : o === `slog` ? 0.78 : 1);
+      if (l.off > win && !a.hold) return s(0.34, `early`);
+      if (-l.off > win) return s(0.3, `late`);
       let u = w(
         a.floor * 0.55,
         1,
         e
-          ? 0.4
+          ? 0.78
           : C(
               1 - (Math.abs(l.off) - 0.05 - a.floor * 0.04) / (a.window * 0.72 - 0.05),
               0,
@@ -3950,7 +3943,7 @@ var uc = { selfId: `me`, isHost: !0, online: !1, broadcast() {}, toHost() {} },
           from: o.from,
           v: o.velocity,
           bowl: a, spin: a ? (t === `leg` ? -B(e.team) : t === `off` ? B(e.team) : 0) : 0,
-          delivery:a?{wide:Math.abs(i.ax)*1.55>0.95,noball:i.pw>.98}:null,
+          delivery:a?{wide:Math.abs(i.ax)*({clear:1.1,drop:1.55,slog:1.35,leg:1.2,off:1.2}[t]||1.55)>0.95,noball:i.pw>=0.98}:null,
           quality: a ? 1 : Math.round(r * 100) / 100,
           roof: o.roof && !this.demo,
           word: (Math.random() * 99) | 0,
@@ -4208,7 +4201,8 @@ var uc = { selfId: `me`, isHost: !0, online: !1, broadcast() {}, toHost() {} },
       if (!t) return;
       let n = e.players.some((n) => !n.bot && n !== e.me && n.team !== t.team);
       if (t.t <= t.path.duration + (n ? A.remoteGrace : 0.05)) return;
-      let out = paraOutcome({
+      let stumpX = (() => { let p = t.path.points; for (let i = 3; i < p.length; i += 3) { if (Math.abs(p[i-1]) < 5.8 && Math.abs(p[i+2]) >= 5.8) { let f = (5.8 - Math.abs(p[i-1])) / Math.max(1e-6, Math.abs(p[i+2]) - Math.abs(p[i-1])); return p[i-3] + (p[i] - p[i-3]) * f; } } return t.path.end[0]; })();
+      let out = paraOutcome({ stumpX,
           bowl: t.bowl,
           kind: t.kind,
           end: t.path.end,
@@ -5061,8 +5055,8 @@ var el = 8e3,
         let bowling = this.m.phase === `bowl` && this.m.bowler === this.m.me?.id;
         warn.hidden = !(bowling && e.charge && t >= 86);
         warn.textContent =
-          t >= 98 ? `নো-বল হইবো! ছাড়!` : `সাবধান! আর জোরে মারলে নো-বল`;
-        warn.classList.toggle(`danger`, t >= 98);
+          t >= 97 ? `নো-বল হইবো! ছাড়!` : `সাবধান! আর জোরে মারলে নো-বল`;
+        warn.classList.toggle(`danger`, t >= 97);
       }
       if (!this.touchUI)
         ((j(`power`).hidden = !e.charge),
@@ -5134,7 +5128,7 @@ var el = 8e3,
             fl(n, i)));
       }),
         n.addEventListener(`pointerup`, s),
-        n.addEventListener(`pointercancel`, s),
+        n.addEventListener(`pointercancel`, () => { if (r.charge) r.cancel(); n.classList.remove(`on`, `full`); i = null; }),
         n.addEventListener(`pointermove`, (e) => {
           if (e.pointerId !== i || !r.charge) return;
           let t = (e.clientX - a) / 62;
@@ -5249,7 +5243,7 @@ var el = 8e3,
       } else parts.push(`${O(m.oversLimit)} ওভার · ${O(m.wicketLimit || 3)} উইকেট`);
       m.freeHit && parts.push(`ফ্রি হিট!`);
       let last = {
-        wide: `ওয়াইড`, noball: `নো-বল`, four: `চার`, six: `ছক্কা`,
+        wide: `ওয়াইড`, noball: `নো-বল`, "noball-four": `নো-বল+চার`, "noball-six": `নো-বল+ছক্কা`, four: `চার`, six: `ছক্কা`,
         bowled: `বোল্ড`, caught: `ক্যাচ আউট`, runout: `রান আউট`,
         dot: `ডট`, runs1: `১ রান`, runs2: `২ রান`,
       }[m.lastBall];
