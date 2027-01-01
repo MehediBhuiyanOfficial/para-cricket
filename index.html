@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <title>পাড়ার ক্রিকেট</title>
+    <meta
+      name="description"
+      content="কুয়াশার রাতে, গ্রামের উঠানে বা ঢাকার গলিতে 3D badminton। Room code দিয়ে দোস্তদের ডাকো, voice chat-এ চিল্লাও, সেম্শ মারো।"
+    />
+    <meta name="author" content="Mehedi Bhuiyan" />
+    <meta name="theme-color" content="#101c26" />
+    <meta property="og:title" content="পাড়ার ক্রিকেট" />
+    <meta
+      property="og:description"
+      content="শীতের রাইত, একশ ওয়াটের বাল্ব, আর দোস্তরা।"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="module" crossorigin src="./assets/index-court29-20261231.js?v=court29"></script>
+    <link rel="modulepreload" crossorigin href="./assets/peer-C56cfVkN.js" />
+    <link rel="modulepreload" crossorigin href="./assets/three-BJ6mJbQQ.js" />
+    <link rel="stylesheet" crossorigin href="./assets/index-court29-20261231.css?v=court29" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="পাড়ার ক্রিকেট খেলার মাঠ"></canvas>
+    <div id="bubbles" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+
+    <section class="screen ask" id="s-ask" data-step="wait">
+      <header>
+        <h1 class="logo">
+          <img
+            src="./assets/logo-VaJ6APbs.webp"
+            width="1100"
+            height="597"
+            alt="পাড়ার ক্রিকেট"
+          />
+        </h1>
+        <p class="by">
+          Developed By Mehedi Bhuiyan
+        </p>
+      </header>
+      <div class="ask-box">
+        <p id="ask-text" role="status">
+          শীতের রাইত, একশ ওয়াটের বাল্ব, আর দোস্তরা
+        </p>
+        <button class="big" id="hear" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"
+            />
+          </svg>
+          চাপ দে
+        </button>
+        <div class="ask-row">
+          <button class="big" id="yes" type="button">হ</button
+          ><button class="big no" id="no" type="button">না</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-door" hidden>
+      <header>
+        <h1 class="logo">
+          <img
+            src="./assets/logo-VaJ6APbs.webp"
+            width="1100"
+            height="597"
+            alt="পাড়ার ক্রিকেট"
+          />
+        </h1>
+        <p class="by">
+          Developed By Mehedi Bhuiyan
+        </p>
+      </header>
+      <form class="panel" id="door" autocomplete="off">
+        <h2 class="center" id="door-title"></h2>
+        <p class="ticket">Room code <b id="door-code"></b></p>
+        <div id="door-who">
+          <label for="door-name">তোর নাম কী?</label
+          ><input
+            id="door-name"
+            maxlength="14"
+            placeholder="যেমন: বল্টু"
+            enterkeyhint="go"
+          />
+        </div>
+        <button class="act red" id="door-go" type="submit"></button>
+        <button class="act dim" id="door-no" type="button"></button>
+      </form>
+    </section>
+
+    <section class="screen" id="s-load" hidden>
+      <header>
+        <h1 class="logo">
+          <img
+            src="./assets/logo-VaJ6APbs.webp"
+            width="1100"
+            height="597"
+            alt="পাড়ার ক্রিকেট"
+          />
+        </h1>
+        <p class="by">
+          Developed By Mehedi Bhuiyan
+        </p>
+      </header>
+      <div class="panel loading">
+        <p id="load-text" role="status">মাঠ ঝাড়ু দিতেছি...</p>
+        <p id="build-stamp" style="opacity:.65;font-size:.8em">build 2026-12-31-court29</p>
+        <div
+          class="bar"
+          role="progressbar"
+          aria-label="Loading"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <i id="load-bar"></i>
+        </div>
+        <button class="act" id="load-retry" type="button" hidden>
+          আবার চেষ্টা কর
+        </button>
+      </div>
+    </section>
+
+    <section class="screen menu-clean" id="s-menu" hidden>
+      <header class="menu-head">
+        <h1 class="logo">
+          <img
+            src="./assets/logo-VaJ6APbs.webp"
+            width="1100"
+            height="597"
+            alt="পাড়ার ক্রিকেট"
+          />
+        </h1>
+        <p class="career-strip" id="career-line" role="status"></p>
+      </header>
+      <form class="menu-main" id="menu" autocomplete="off">
+        <div class="menu-spacer" aria-hidden="true"></div>
+        <button class="act instant" id="instant" type="button">
+          <span class="play-mark" aria-hidden="true">▶</span>
+          <span>এখনই খেলো</span>
+        </button>
+        <div class="menu-row" aria-label="খেলার পছন্দ">
+          <button class="menu-choice" id="friends2" type="button" aria-label="বন্ধুর সাথে খেলো">
+            <span class="choice-icon" aria-hidden="true">👥</span><span>বন্ধুর সাথে</span>
+          </button>
+          <button class="menu-choice" id="go-outfit" type="button" aria-expanded="false" aria-controls="panel-outfit">
+            <span class="choice-icon" aria-hidden="true">👕</span><span>পোশাক</span>
+          </button>
+          <button class="menu-choice" id="go-place" type="button" aria-expanded="false" aria-controls="panel-place">
+            <span class="choice-icon" aria-hidden="true">📍</span><span>জায়গা</span>
+          </button>
+        </div>
+        <p class="note menu-preview-note" id="preview-note" hidden>
+          এই preview-তে শুধু bot-এর সাথে খেলা যায়। Site deploy করলে room আর voice
+          chat চলবে।
+        </p>
+        <p class="error menu-error" id="menu-error" role="alert" hidden></p>
+        <button class="menu-credit" id="about" type="button">Developed By Mehedi Bhuiyan</button>
+
+        <section class="menu-sheet" id="panel-outfit" aria-labelledby="panel-outfit-title" hidden>
+          <div class="sheet-head">
+            <h2 id="panel-outfit-title">পোশাক</h2>
+            <button class="sheet-close" type="button" data-close-panel>হইছে</button>
+          </div>
+          <div class="sheet-body">
+            <div>
+              <label for="name">তোর নাম কী?</label
+              ><input
+                id="name"
+                maxlength="14"
+                placeholder="যেমন: বল্টু"
+                enterkeyhint="done"
+              />
+            </div>
+            <fieldset id="fs-outfit">
+              <legend>পোশাক বাছো</legend>
+              <div class="outfit-preview"><img id="outfit-preview-img" alt="" /><b id="outfit-preview-label"></b></div>
+              <div class="chips two" id="c-outfit"></div>
+              <p class="note">পোশাকের রঙ</p>
+              <div class="outfit-colors" id="c-outfit-color"></div>
+            </fieldset>
+            <button class="act dim" id="voices" type="button">
+              নিজের গলা বসা (record / upload)
+            </button>
+          </div>
+        </section>
+
+        <section class="menu-sheet" id="panel-place" aria-labelledby="panel-place-title" hidden>
+          <div class="sheet-head">
+            <h2 id="panel-place-title">জায়গা ও খেলা</h2>
+            <button class="sheet-close" type="button" data-close-panel>হইছে</button>
+          </div>
+          <div class="sheet-body">
+            <fieldset id="fs-place">
+              <legend>কই খেলবি?</legend>
+              <div class="chips two places" id="c-place"></div>
+            </fieldset>
+            <div class="stack menu-settings">
+              <fieldset>
+                <legend>২ ওভারের ম্যাচ</legend>
+                <div class="chips" id="c-points"></div>
+              </fieldset>
+              <fieldset>
+                <legend>কয়জন খেলবি?</legend>
+                <div class="chips" id="c-size"></div>
+              </fieldset>
+              <fieldset>
+                <legend>বট কত কঠিন হইবো?</legend>
+                <div class="chips" id="c-level"></div>
+              </fieldset>
+              <fieldset>
+                <legend>Auto help কতটুক লাগবো?</legend>
+                <div class="chips" id="c-assist"></div>
+                <p class="note">
+                  বলের কাছে গেলে নিজে মারবে। দোস্তগো লগে খেললে সবসময় মিডিয়াম।
+                </p>
+              </fieldset>
+            </div>
+            <p class="note menu-now" id="more-now"></p>
+          </div>
+        </section>
+
+        <!-- Existing game actions are triggered by the clean menu above. -->
+        <button id="solo" type="button" hidden>বটের লগে খেলুম</button>
+        <button id="friends" type="button" hidden>দোস্তের লগে খেলুম</button>
+      </form>
+    </section>
+
+    <section class="screen" id="s-about" hidden>
+      <header class="small">
+        <h1 class="logo">
+          <img
+            src="./assets/logo-VaJ6APbs.webp"
+            width="1100"
+            height="597"
+            alt="পাড়ার ক্রিকেট"
+          />
+        </h1>
+      </header>
+      <div class="panel about">
+        <section class="owner">
+          <p>এই খেলা দেখাশোনা করে</p>
+          <p class="by">Developed By Mehedi Bhuiyan</p>
+        </section>
+        <section class="way">
+          <h2>খেলাটা কী?</h2>
+          <p>
+            শীতের রাইত, কুয়াশা, একশ ওয়াটের বাল্ব আর দোস্তগো লগে badminton। ওই
+            পাড়ার ক্রিকেট। Browser-এই চলে, install বা account কিছুই
+            লাগে না।
+          </p>
+        </section>
+        <section class="way">
+          <h2>তোর কী কী জানি?</h2>
+          <ul>
+            <li>
+              তোর নাম আর নিজের গলা থাকে তোর এই browser-এ। Room-এ খেললে শুধু ওই
+              room-এর দোস্তরা পায়।
+            </li>
+            <li>Voice chat শুধু room-এর দোস্তরাই শোনে, কোথাও record হয় না।</li>
+            <li>
+              কয়জন খেলে, কেমন phone দিয়া আর কোন এলাকা থেইকা, এইটা গুনতে Google
+              Analytics আছে। নাম আর গলা ওইখানে যায় না।
+            </li>
+          </ul>
+        </section>
+        <section class="way">
+          <h2>কৃতজ্ঞতা</h2>
+          <p>
+            “নতুন ছেলে” character: “A basic man character” by Shela_girl
+            (Sketchfab Standard License) —
+            sketchfab.com/3d-models/a-basic-man-character-91e910b5a9f64b70ba5d9175105b7b7f
+          </p>
+        </section>
+        <div class="stack" id="about-links" hidden></div>
+        <button class="act" id="about-back" type="button">ফিরা যাই</button>
+      </div>
+    </section>
+
+    <section class="screen" id="s-friends" hidden>
+      <header class="banner small"><h1>দোস্তের লগে</h1></header>
+      <div class="panel">
+        <div>
+          <label for="friends-name"
+            >তোর নাম কী? <small>(দোস্তরা এইটা দেখবো)</small></label
+          ><input
+            id="friends-name"
+            maxlength="14"
+            placeholder="যেমন: বল্টু"
+            enterkeyhint="done"
+          />
+        </div>
+        <section class="way">
+          <h2>তুই দোস্তরে ডাকবি?</h2>
+          <p>
+            নতুন room খোল, তারপর তারে link পাঠা। সে link-এ চাপ দিলেই ঢুইকা যাবো।
+          </p>
+          <button class="act red" id="host" type="button">নতুন room খুলুম</button>
+        </section>
+        <form class="way" id="join-form" autocomplete="off">
+          <h2>দোস্ত তোরে ডাকছে?</h2>
+          <p>সে যে code বা link পাঠাইছে, এইখানে বসা।</p>
+          <div class="join">
+            <input
+              id="code"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="go"
+              placeholder="ABCDE"
+              aria-label="Room code"
+            /><button class="act" id="join" type="submit">ঢুকুম</button>
+          </div>
+          <p class="error" id="friends-error" role="alert" hidden></p>
+        </form>
+        <button class="act dim" id="friends-back" type="button">
+          ফিরা যাই
+        </button>
+      </div>
+    </section>
+
+    <section class="screen" id="s-wait" hidden>
+      <header class="banner small"><h1 id="wait-title"></h1></header>
+      <div class="panel">
+        <i class="spin" aria-hidden="true"></i>
+        <p class="ticket">Room code <b id="wait-code"></b></p>
+        <p class="center" id="wait-text" role="status"></p>
+        <button class="act dim" id="wait-leave" type="button">বাদ দে</button>
+      </div>
+    </section>
+
+    <section class="screen" id="s-voice" hidden>
+      <header class="banner small"><h1>নিজের গলা</h1></header>
+      <div class="panel">
+        <p class="note sticky" id="voice-note" role="status">
+          লাল button চাপ, চিল্লা, আবার চাপ। অথবা phone-এর recorder দিয়া record
+          কইরা upload কর। যেগুলা দিবি না, সেগুলায় শুধু লেখা আসবে।
+        </p>
+        <div class="chips" id="voice-tabs"></div>
+        <div id="voice-list"></div>
+        <input
+          type="file"
+          id="voice-file"
+          accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.aac"
+          hidden
+        /><button class="act" id="voice-done" type="button">হইছে</button>
+      </div>
+    </section>
+
+    <section class="screen" id="s-lobby" hidden>
+      <header class="banner">
+        <p id="lobby-head"></p>
+        <div class="code" id="lobby-code">-----</div>
+        <p class="state" id="lobby-state" role="status">Room খোলা আছে</p>
+      </header>
+      <div class="panel">
+        <section class="way call">
+          <h2>দোস্তরে ডাক</h2>
+          <div id="invite">
+            <button class="act red" id="share" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6" />
+              </svg>
+              Link পাঠা</button
+            ><button class="act dim" id="copy" type="button"></button>
+          </div>
+          <p class="host-only">
+            সে link-এ চাপ দিলেই এই room-এ ঢুইকা যাবো। Messenger-এ গিয়া পাঠায়া আয়,
+            room খোলা থাকবো।
+          </p>
+        </section>
+        <section class="way">
+          <h2>কে কে আইছে</h2>
+          <div class="teams">
+            <div>
+              <h3>এই পাশ</h3>
+              <ul id="team-0"></ul>
+            </div>
+            <div>
+              <h3>ওই পাশ</h3>
+              <ul id="team-1"></ul>
+            </div>
+          </div>
+          <div class="pair">
+            <button class="act dim" id="swap" type="button">দল বদলা</button
+            ><button class="act dim" id="lobby-mic" type="button">
+              Mic চালু কর
+            </button>
+          </div>
+        </section>
+        <p class="center" id="lobby-note" role="status"></p>
+        <button class="act host-only" id="begin" type="button">খেলা শুরু!</button>
+        <details id="room-more" class="host-only">
+          <summary>
+            <b>খেলার সেটিং</b>
+            <span class="change">
+              <span class="closed">বদলা</span><span class="opened">হইছে</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 9l7 7 7-7" />
+              </svg>
+            </span>
+            <span class="now" id="room-now"></span>
+          </summary>
+          <div class="stack">
+            <fieldset>
+              <legend>কই খেলবি?</legend>
+              <div class="chips two places" id="c-room-place"></div>
+            </fieldset>
+            <fieldset>
+              <legend>২ ওভারের ম্যাচ</legend>
+              <div class="chips" id="c-room-points"></div>
+            </fieldset>
+            <fieldset>
+              <legend>কয়জন খেলবি?</legend>
+              <div class="chips" id="c-room-size"></div>
+            </fieldset>
+          </div>
+        </details>
+        <fieldset>
+          <legend>কী পইরা খেলবি?</legend>
+          <div class="chips two" id="c-room-outfit"></div>
+        </fieldset>
+        <button class="act dim" id="lobby-leave" type="button"></button>
+      </div>
+    </section>
+
+    <section class="screen" id="s-over" hidden>
+      <header class="banner">
+        <h1 id="over-title"></h1>
+        <p class="final" id="over-score"></p>
+      </header>
+      <figure id="card" hidden>
+        <p id="card-wait">কার্ড ছাপা হইতেছে...</p>
+        <img id="card-img" alt="" tabindex="0" hidden />
+      </figure>
+      <div class="panel">
+        <p class="center" id="over-text"></p><p class="career-line" id="over-career"></p>
+        <div id="card-actions" hidden>
+          <button class="act red" id="card-share" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6" />
+            </svg>
+            সবাইরে দেখা!</button
+          ><button class="act dim" id="card-save" type="button">
+            ছবি নামা
+          </button>
+          <p class="note" id="card-note" role="status"></p>
+        </div>
+        <button class="act" id="again" type="button">আরেক দান!</button
+        ><button class="act dim" id="over-leave" type="button">বাইর হ</button>
+      </div>
+    </section>
+
+    <div id="hud" hidden>
+      <div id="score">
+        <div id="score-us"><span>আমরা</span><b>০</b><small>/১১</small></div>
+        <div id="score-them"><span>হেরা</span><b>০</b><small>/১১</small></div>
+      </div>
+      <div class="corner left">
+        <button
+          class="icon"
+          id="quit"
+          type="button"
+          aria-label="খেলা থেকে বের হও"
+        >
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button
+        ><button class="icon" id="sound" type="button" aria-label="Sound">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 9v6h4l5 4V5L8 9z" />
+            <path class="wave" d="M16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="corner right">
+        <button
+          class="icon"
+          id="shouts"
+          type="button"
+          aria-label="চিল্লানি"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M4 5h16v11H11l-5 4v-4H4z" />
+            <path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" />
+          </svg></button
+        ><button class="icon off" id="mic" type="button" aria-label="Mic">
+          <svg viewBox="0 0 24 24">
+            <rect x="9" y="3" width="6" height="11" rx="3" />
+            <path d="M5 11a7 7 0 0014 0M12 18v3" />
+            <path class="slash" d="M4 4l16 16" />
+          </svg>
+        </button>
+      </div>
+      <div id="tray" hidden></div>
+      <div id="notes" role="status">
+        <p id="my-serve" hidden><b>তোর বোলিং!</b><span></span></p>
+        <p id="hint" hidden></p>
+      </div>
+      <div id="shout" aria-live="polite"></div>
+      <button id="ammu" type="button" hidden></button>
+      <div id="pads">
+        <div id="stick">
+          <div id="stick-base"><div id="stick-knob"></div></div>
+        </div>
+        <div id="buttons">
+          <button id="b-smash" type="button">সেম্শ</button
+          ><button id="b-drop" type="button">আলতো</button
+          ><button id="b-clear" type="button">মার</button>
+        </div>
+      </div>
+      <div id="power" hidden><i></i></div>
+      <p id="keys" hidden>
+        WASD: দৌড় · Space / K / L চাইপা ধর, ছাড়লে মার, সেম্শ, আলতো · Arrow: দিক ·
+        1 থেকে 8: চিল্লানি
+      </p>
+    </div>
+    <dialog id="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">কেমনে খেলবি?</h2>
+      <div class="lessons">
+        <section>
+          <div class="cross">
+            <kbd data-key="KeyW">W</kbd><kbd data-key="KeyA">A</kbd
+            ><kbd data-key="KeyS">S</kbd><kbd data-key="KeyD">D</kbd>
+          </div>
+          <h3>দৌড়</h3>
+          <p>মাটিতে হলুদ গোল দাগ আইবো, ওইখানে দৌড়া।</p>
+        </section>
+        <section class="hits">
+          <div>
+            <kbd data-key="Space" class="wide">Space</kbd>
+            <h3>মার</h3>
+          </div>
+          <div>
+            <kbd data-key="KeyK">K</kbd>
+            <h3>সেম্শ</h3>
+          </div>
+          <div>
+            <kbd data-key="KeyL">L</kbd>
+            <h3>আলতো</h3>
+          </div>
+          <p>চাইপা ধর, power বাড়বো। ছাড়লেই মার!</p>
+        </section>
+        <section>
+          <div class="cross">
+            <kbd data-key="ArrowUp">↑</kbd><kbd data-key="ArrowLeft">←</kbd
+            ><kbd data-key="ArrowDown">↓</kbd><kbd data-key="ArrowRight">→</kbd>
+          </div>
+          <h3>কোন দিকে মারবি</h3>
+          <p>মার চাইপা রাইখা দিক দে।</p>
+        </section>
+      </div>
+      <p class="goal" id="howto-goal"></p>
+      <button class="act" id="howto-ok" type="button" autofocus></button>
+    </dialog>
+    <noscript>এই খেলা চালাইতে JavaScript লাগবে।</noscript>
+  </body>
+</html>
