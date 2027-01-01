@@ -1969,3 +1969,9 @@ kbd {
   .chips.places button{height:64px}
   .sheet-head h2{font-size:25px}
 }
+/* para-thumb-rules 2027-01-02 */
+.choice-icon{display:grid;place-items:center}
+.choice-icon svg{width:24px;height:24px}
+.menu-sheet .sheet-body{padding-bottom:calc(28px + env(safe-area-inset-bottom));overflow-y:auto}
+#buttons button{font-size:clamp(15px,4.4vw,20px);line-height:1.05;padding:4px}
+.lessons h3{margin-top:14px}

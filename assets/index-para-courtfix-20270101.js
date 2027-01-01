@@ -85,7 +85,7 @@ import {
     fetch(e.href, n);
   }
 })();
-var BUILD_STAMP = `build ২০২৭-০১-০১-para-judgefix২`;
+var BUILD_STAMP = `build ২০২৭-০১-০২-para-thumb-rules`;
 var _t = `para-cricket:`, _tOld = `bedbeton:`,
   S = {
     get(e) {
@@ -113,7 +113,7 @@ var _t = `para-cricket:`, _tOld = `bedbeton:`,
   },
 
 careerLoad=()=>{try{return JSON.parse(S.get(`career`)||`{}`)}catch{return{}}},
-careerText=(c)=>c&&c.played?`জয় ${O(c.wins||0)} · হার ${O(c.losses||0)} · টানা জয় ${O(c.streak||0)} · সেরা দান ${O(c.bestRally||0)} বল`:`এখনো কোনো ম্যাচ খেলো নাই — প্রথম জয়টা তোলো!`,
+careerText=(c)=>c&&c.played?`জয় ${O(c.wins||0)} · হার ${O(c.losses||0)} · টানা জয় ${O(c.streak||0)} · সবচেয়ে লম্বা ইনিংস ${O(c.bestRally||0)} বল`:`এখনো কোনো ম্যাচ খেলো নাই — প্রথম জয়টা তোলো!`,
 careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins=(c.wins||0)+1,c.streak=(c.streak||0)+1,c.bestStreak=Math.max(c.bestStreak||0,c.streak)):(c.losses=(c.losses||0)+1,c.streak=0);c.bestRally=Math.max(c.bestRally||0,rally||0);S.set(`career`,JSON.stringify(c));return c},
   C = (e, t, n) => Math.max(t, Math.min(n, e)),
   w = (e, t, n) => e + (t - e) * n,
@@ -551,7 +551,7 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
         `আস্তে! আমার প্রেশার আছে!`,
         `কাইল তোগো আব্বারে কমু!`,
       ],
-      sorry: [`সরি আঙ্কেল!`, `আঙ্কেল, এক দান খেলেন?`, `আঙ্কেল, আর দুই রান!`],
+      sorry: [`সরি আঙ্কেল!`, `আঙ্কেল, এক ওভার খেলেন?`, `আঙ্কেল, আর দুই রান!`],
       generator: `জেনারেটর ছাড়ছে!`,
       ammu: [
         `{n}! উপরে আয়, ভাত দিছি!`,
@@ -567,7 +567,7 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
         `{n}! কাইল না তোর পরীক্ষা?`,
         `{n}! মাফলার পরছস?`,
       ],
-      reply: [`আইতাছি আম্মু! আর এক রান!`, `এইটাই শেষ দান, আম্মু!`],
+      reply: [`আইতাছি আম্মু! আর এক রান!`, `এইটাই শেষ ওভার, আম্মু!`],
       answer: `আইতাছি আম্মু!`,
       ok: [`পাঁচ মিনিট, কইলাম!`, `ভাত ঠান্ডা হইলে গরম কইরা দিমু না!`],
       angry: [`খাড়া, স্যান্ডেলটা কই!`],
@@ -909,7 +909,7 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
     },
   },
   A = {
-    points: [2],
+    points: [1, 2, 3],
     defaultPoints: 2,
     defaultAssist: `some`,
     onlineAssist: `some`,
@@ -1094,7 +1094,7 @@ var ir = class {
           n.myBowl(t === e.me);
           if (!e.demo && r) this.announce(r, !0);
           else if (!e.demo && e.freeHit && t !== e.me)
-            n.hint(`ফ্রি হিট! আউটের ভয় নাই, জোরে মার`, 3.5);
+            n.hint(`ফ্রি হিট! বোল্ড/ক্যাচে আউট নাই, তবে রান আউট হয় — বড় শট মার`, 3.5);
         }),
         e.on(`swing`, ({ player: n, kind: i }) => {
           (t.players.get(n.id)?.swing(i, i === `bowl` ? 0.375 : A.contactLag),
@@ -1420,11 +1420,11 @@ var ur = new URL(`city_denim-Dswj-88S.webp`, import.meta.url).href,
   gr = new URL(`lungi-YvoDykoN.webp`, import.meta.url).href,
   _r = new URL(`monkey-DTtwBk3-.webp`, import.meta.url).href,
   basicPortrait = new URL(`player-basic-court29.webp`, import.meta.url).href,
-  ei = new URL(`city-Bu8fcQne.webp`, import.meta.url).href,
+  ei = new URL(`place-city-cricket-20270102.webp`, import.meta.url).href,
   L = {
     village: {
       label: `গ্রামের উঠান`,
-      picture: new URL(`village-MYiEgm3I.webp`, import.meta.url).href,
+      picture: new URL(`place-village-cricket-20270102.webp`, import.meta.url).href,
       outfits: [
         { label: `লুঙ্গি আর মাফলার`, model: `player_lungi`, portrait: gr },
         { label: `মাংকি টুপি`, model: `player_monkey`, portrait: _r },
@@ -1435,7 +1435,7 @@ var ur = new URL(`city_denim-Dswj-88S.webp`, import.meta.url).href,
     },
     bali: {
       label: `বালির মাঠ`,
-      picture: new URL(`bali-math.webp`, import.meta.url).href,
+      picture: new URL(`place-bali-cricket-20270102.webp`, import.meta.url).href,
       outfits: [
         { label: `লুঙ্গি আর মাফলার`, model: `player_lungi`, portrait: gr },
         { label: `মাংকি টুপি`, model: `player_monkey`, portrait: _r },
@@ -1446,7 +1446,7 @@ var ur = new URL(`city_denim-Dswj-88S.webp`, import.meta.url).href,
     },
     pukur: {
       label: `পুকুর পাড়`,
-      picture: new URL(`pukur-par.webp`, import.meta.url).href,
+      picture: new URL(`place-pukur-cricket-20270102.webp`, import.meta.url).href,
       outfits: [
         { label: `লুঙ্গি আর মাফলার`, model: `player_lungi`, portrait: gr },
         { label: `মাংকি টুপি`, model: `player_monkey`, portrait: _r },
@@ -1468,7 +1468,7 @@ var ur = new URL(`city_denim-Dswj-88S.webp`, import.meta.url).href,
     },
     chhad: {
       label: `ছাদ`,
-      picture: new URL(`chhad.webp`, import.meta.url).href,
+      picture: new URL(`place-chhad-cricket-20270102.webp`, import.meta.url).href,
       outfits: [
         { label: `লুঙ্গি আর মাফলার`, model: `player_lungi`, portrait: gr },
         { label: `হুডি আর জিন্স`, model: `city_hoodie`, portrait: dr },
@@ -3753,7 +3753,7 @@ var uc = { selfId: `me`, isHost: !0, online: !1, broadcast() {}, toHost() {} },
             size: e.size,
             target: e.target,
             place: e.place,
-            score: [0, 0], wickets:[0,0], balls:[0,0], innings:0, oversLimit:2, wicketLimit:3, freeHit:!1, delivery:null, lastBall:``, targetRuns:null, superOver:!1, boundaries:[0,0],
+            score: [0, 0], wickets:[0,0], balls:[0,0], innings:0, oversLimit:e.target||2, wicketLimit:3, freeHit:!1, delivery:null, lastBall:``, targetRuns:null, superOver:!1, boundaries:[0,0],
             flight: null,
             shots: 0,
             dark: !1,
@@ -4231,7 +4231,7 @@ var uc = { selfId: `me`, isHost: !0, online: !1, broadcast() {}, toHost() {} },
       if (!step) return this.bowl();
       if (e.demo && (step.inningsDone || step.chaseWin)) {
         ((e.score = [0, 0]), (e.wickets = [0, 0]), (e.balls = [0, 0]),
-          (e.boundaries = [0, 0]), (e.innings = 0), (e.oversLimit = 2),
+          (e.boundaries = [0, 0]), (e.innings = 0), (e.oversLimit = e.target || 2),
           (e.wicketLimit = 3), (e.targetRuns = null), (e.superOver = !1),
           (e.freeHit = !1), (this.bowling = cs(this.bowling)));
         return this.bowl();
@@ -5230,6 +5230,15 @@ var el = 8e3,
       ((j(`my-bowl`).hidden = !e),
         j(`hud`).classList.toggle(`bowl`, e),
         this.notesChanged());
+      let labels = e
+        ? { "b-clear": `বল করো`, "b-drop": `স্লো বল`, "b-slog": `জোরে বল` }
+        : { "b-clear": `ড্রাইভ`, "b-drop": `ডিফেন্স`, "b-slog": `বড় শট` };
+      for (let [id, label] of Object.entries(labels)) {
+        let b = j(id);
+        if (b) { b.textContent = label; b.setAttribute(`aria-label`, label); }
+      }
+      let note = j(`my-bowl`)?.lastElementChild;
+      if (note && e) note.textContent = N ? `বল করো / স্লো বল / জোরে বল — চাইপা ধর, ছাড়` : `Space বল করো · L স্লো বল · K জোরে বল — চাইপা ধর, ছাড়`;
     }
     hint(e, t = 3) {
       ((j(`hint`).textContent = e),
