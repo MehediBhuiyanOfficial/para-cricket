@@ -1975,3 +1975,17 @@ kbd {
 .menu-sheet .sheet-body{padding-bottom:calc(28px + env(safe-area-inset-bottom));overflow-y:auto}
 #buttons button{font-size:clamp(15px,4.4vw,20px);line-height:1.05;padding:4px}
 .lessons h3{margin-top:14px}
+
+/* para-bowl-fix 2027-01-02: five bowling buttons, spin only while bowling */
+#b-leg,#b-off{display:none;width:70px;height:70px;color:#fff;font-size:16px}
+#b-leg{background:#7a4fd0;top:0;left:0}
+#b-off{background:#1f9d7a;top:76px;left:-8px}
+#hud.bowl #b-leg,#hud.bowl #b-off{display:block}
+@media (max-width:760px){
+  #b-leg,#b-off{width:64px;height:64px;font-size:15px}
+  #b-off{top:70px;left:-6px}
+}
+@media (max-width:380px){
+  #b-leg,#b-off{width:58px;height:58px;font-size:14px}
+  #b-off{top:64px}
+}

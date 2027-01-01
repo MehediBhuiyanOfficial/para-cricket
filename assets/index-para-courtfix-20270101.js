@@ -85,7 +85,7 @@ import {
     fetch(e.href, n);
   }
 })();
-var BUILD_STAMP = `build ২০২৭-০১-০২-para-thumb-rules`;
+var BUILD_STAMP = `build ২০২৭-০১-০২-para-bowl-fix`;
 var _t = `para-cricket:`, _tOld = `bedbeton:`,
   S = {
     get(e) {
@@ -1710,6 +1710,7 @@ function mi(e) {
             from: e,
             v: n,
             bowl: t.bowl === !0,
+            spin: li(t.spin, -1, 1),
             quality: li(t.quality, 0, 1) || 0.75,
             roof: t.roof === !0,
             word: R(t.word, 0, 999),
@@ -2619,9 +2620,11 @@ var no = 9.81,
   io = no / (ro * ro),
   ao = 0.04,
   z = 1 / 120;
-function oo(e, t) {
+function oo(e, t, spin = 0) {
   // Para cricket ball path: gravity + light drag + pitch bounce/roll.
   // path.end stays the FIRST landing (rules), path continues bouncing.
+  // spin: leg/off-spin turn — slight drift in the air, sharp turn
+  // off the pitch after the first bounce.
   let [n, r, i] = e,
     [a, o, s] = t,
     u = [n, r, i],
@@ -2630,6 +2633,8 @@ function oo(e, t) {
   for (let step = 1; step < 1200; step++) {
     let drag = io * Math.hypot(a, o, s) * z;
     ((a -= a * drag), (o -= o * drag + no * z), (s -= s * drag));
+    if (spin && (!first || step * z - bounceAt < 0.35))
+      a += spin * (first ? 7.5 : 0.5) * z;
     ((n += a * z), (r += o * z), (i += s * z));
     if (r <= ao && o < 0) {
       r = ao;
@@ -2709,6 +2714,10 @@ var fo = {
   drop: () => 0.16,
   bowlLong: () => -0.03,
   bowlShort: () => 0.1,
+  bowlYorker: () => -0.12,
+  bowlFast: () => -0.09,
+  bowlSlow: () => 0.22,
+  bowlSpin: () => 0.16,
 };
 function po(e, t, n, r, i, a) {
   // Aim at first landing only; no net to clear in cricket.
@@ -3177,7 +3186,9 @@ var paraFieldHomes = (bowling) => {
       // so chasers mainly create run-out pressure after the bounce.
       let nearHome = Math.min(...homes.map((q) => Math.hypot(q[0] - o.end[0], q[1] - o.end[2]))),
         lofted = q >= 0.3 && (o.kind === `clear` || o.kind === `drive` || (o.kind === `slog` && runs === 4));
-      if (!freeHit && lofted && nearHome < (runs >= 4 ? 0.45 : 0.58)) {
+      // A boundary is never a catch: four/six beats any fielder
+      // standing near the rope (four must announce as four).
+      if (!freeHit && runs < 4 && lofted && nearHome < 0.58) {
         wicket = !0; why = `caught`; runs = 0;
       } else if (
         !(freeHit && lofted && nearHome < 0.58) &&
@@ -3266,7 +3277,7 @@ function rc(e, t, n) {
     return (
       e.bowler === t.id &&
         e.waited > 1.9 &&
-        e.bowlBall(t, Math.random() < 0.35 ? `drop` : `clear`, {
+        e.bowlBall(t, D([`clear`, `clear`, `drop`, `slog`, `leg`, `off`]), {
           pw: E(0.6, 1),
           ax: E(-0.58, 0.58),
           ad: 0,
@@ -3389,7 +3400,8 @@ var U = [0, 0, 0],
     }
     press(e) {
       let { m: t } = this;
-      return !t.me || !t.running || t.phase === `over` || this.charge
+      return !t.me || !t.running || t.phase === `over` || this.charge ||
+        ((e === `leg` || e === `off`) && t.phase !== `bowl`)
         ? !1
         : ((this.charge = { kind: e, t: 0, x: 0, y: 0 }), !0);
     }
@@ -3625,12 +3637,19 @@ function cc(e, t, n, r, i) {
   let a = fs(e.size),
     o = B(e.team);
   if (i) {
-    // Bowling: bounce on the pitch in front of the batter/stumps.
-    return {
-      launch: t === `drop` ? `bowlShort` : `bowlLong`,
-      x: C(r.ax, -1, 1) * 1.55,
-      depth: t === `drop` ? w(3.1, 4.1, r.pw) : w(3.9, 5.45, r.pw),
-    };
+    // Bowling menu (bounce depth = |z| of first landing; striker
+    // stands at 5.15, stumps at 5.8):
+    //   clear = yorker (full, at the toes), drop = slow ball
+    //   (loopier, shorter), slog = fast ball (flat, full),
+    //   leg/off = spin (turns off the pitch, see oo()).
+    let menu = {
+      clear: { launch: `bowlYorker`, xf: 1.1, depth: w(5.0, 5.62, r.pw) },
+      drop: { launch: `bowlSlow`, xf: 1.55, depth: w(3.15, 4.15, r.pw) },
+      slog: { launch: `bowlFast`, xf: 1.35, depth: w(4.35, 5.35, r.pw) },
+      leg: { launch: `bowlSpin`, xf: 1.2, depth: w(3.7, 4.65, r.pw) },
+      off: { launch: `bowlSpin`, xf: 1.2, depth: w(3.7, 4.65, r.pw) },
+    }[t] || { launch: `bowlLong`, xf: 1.55, depth: w(3.9, 5.45, r.pw) };
+    return { launch: menu.launch, x: C(r.ax, -1, 1) * menu.xf, depth: menu.depth };
   }
   let s = t === `slog` && n.y < 1.75 ? `drive` : t;
   return {
@@ -3881,7 +3900,7 @@ var uc = { selfId: `me`, isHost: !0, online: !1, broadcast() {}, toHost() {} },
         roof: e.roof,
         t: 0,
         from: e.from,
-        path: e.roof ? this.roofPath(e.from) : oo(e.from, e.v),
+        path: e.roof ? this.roofPath(e.from) : oo(e.from, e.v, e.spin || 0),
       };
       ((this.flight = r),
         (this.phase = `rally`),
@@ -3930,7 +3949,8 @@ var uc = { selfId: `me`, isHost: !0, online: !1, broadcast() {}, toHost() {} },
           kind: o.kind,
           from: o.from,
           v: o.velocity,
-          bowl: a, delivery:a?{wide:Math.abs(i.ax)*1.55>0.95,noball:i.pw>.98}:null,
+          bowl: a, spin: a ? (t === `leg` ? -B(e.team) : t === `off` ? B(e.team) : 0) : 0,
+          delivery:a?{wide:Math.abs(i.ax)*1.55>0.95,noball:i.pw>.98}:null,
           quality: a ? 1 : Math.round(r * 100) / 100,
           roof: o.roof && !this.demo,
           word: (Math.random() * 99) | 0,
@@ -3939,12 +3959,15 @@ var uc = { selfId: `me`, isHost: !0, online: !1, broadcast() {}, toHost() {} },
     }
     bowlBall(e, t, n) {
       if (this.bowlPending || this.phase !== `bowl`) return;
+      // Deliver from INSIDE the crease: behind the popping crease
+      // (4.55), in front of the stumps (5.8), inside return creases.
+      let s = B(e.team);
+      ((e.x = C(e.x, -1.05, 1.05)), (e.z = s * C(e.z * s, 4.72, 5.62)));
       (t === `slog` &&
-        (this.emit(`say`, {
+        this.emit(`say`, {
           who: `watcher`,
           line: D(sn[this.place].watcher.bowlSlog),
         }),
-        (t = `clear`)),
         (e.walk = null),
         this.emit(`swing`, { player: e, kind: `bowl` }));
       // Release at the top of the windmill (~0.38s in) so the full
@@ -3953,12 +3976,16 @@ var uc = { selfId: `me`, isHost: !0, online: !1, broadcast() {}, toHost() {} },
       setTimeout(() => {
         this.bowlPending = !1;
         if (this.running && this.phase === `bowl` && this.bowler === e.id)
-          this.launch(e, t, this.inHand(e), 0.95, n, !0);
+          this.launch(e, t, this.inHand(e, !0), 0.95, n, !0);
       }, 380);
     }
-    inHand(e) {
+    inHand(e, release = !1) {
+      // Ball sits IN the bowling hand: low beside the hip while
+      // gathering (matches the wind pose hand), overhead at release.
       let t = B(e.team);
-      return [e.x - t * 0.08, 1.72, e.z - t * 0.42];
+      return release
+        ? [e.x + t * 0.16, 2.0, e.z - t * 0.1]
+        : [e.x + t * 0.36, 0.98, e.z + t * 0.28];
     }
     update(e) {
       if (this.running) {
@@ -4036,8 +4063,10 @@ var uc = { selfId: `me`, isHost: !0, online: !1, broadcast() {}, toHost() {} },
         (e.z = n * C((e.z + e.vz * t) * n, 0.45, 7.9)),
         o && !e.bot && !e.walk)
       ) {
-        let t = n * ms(this.endSide);
-        ((e.x = t * C(e.x * t, 0.25, 2.3)), (e.z = n * C(e.z * n, 2.1, 4)));
+        // Bowler stays inside the crease box: behind the popping
+        // crease (4.55), in front of the stumps (5.8), between the
+        // return creases (+-1.32) — never bowls from outside the line.
+        ((e.x = C(e.x, -1.05, 1.05)), (e.z = n * C(e.z * n, 4.72, 5.62)));
       }
       this.control.tickPending(e);
     }
@@ -4994,7 +5023,7 @@ var el = 8e3,
     }
   },
   ll = 50,
-  ul = { KeyJ: `clear`, Space: `clear`, KeyK: `slog`, KeyL: `drop` },
+  ul = { KeyJ: `clear`, Space: `clear`, KeyK: `slog`, KeyL: `drop`, KeyU: `leg`, KeyI: `off` },
   dl = class {
     m;
     active;
@@ -5011,6 +5040,8 @@ var el = 8e3,
         this.button(`b-clear`, `clear`),
         this.button(`b-slog`, `slog`),
         this.button(`b-drop`, `drop`),
+        this.button(`b-leg`, `leg`),
+        this.button(`b-off`, `off`),
         this.keyboard(),
         document.addEventListener(`contextmenu`, (e) => {
           e.target.closest?.(`#card`) || e.preventDefault();
@@ -5231,14 +5262,16 @@ var el = 8e3,
         j(`hud`).classList.toggle(`bowl`, e),
         this.notesChanged());
       let labels = e
-        ? { "b-clear": `বল করো`, "b-drop": `স্লো বল`, "b-slog": `জোরে বল` }
-        : { "b-clear": `ড্রাইভ`, "b-drop": `ডিফেন্স`, "b-slog": `বড় শট` };
+        ? { "b-clear": `ইয়র্কার`, "b-drop": `স্লো বল`, "b-slog": `জোরে বল`,
+            "b-leg": `লেগ স্পিন`, "b-off": `অফ স্পিন` }
+        : { "b-clear": `ড্রাইভ`, "b-drop": `ডিফেন্স`, "b-slog": `বড় শট`,
+            "b-leg": `লেগ স্পিন`, "b-off": `অফ স্পিন` };
       for (let [id, label] of Object.entries(labels)) {
         let b = j(id);
         if (b) { b.textContent = label; b.setAttribute(`aria-label`, label); }
       }
       let note = j(`my-bowl`)?.lastElementChild;
-      if (note && e) note.textContent = N ? `বল করো / স্লো বল / জোরে বল — চাইপা ধর, ছাড়` : `Space বল করো · L স্লো বল · K জোরে বল — চাইপা ধর, ছাড়`;
+      if (note && e) note.textContent = N ? `ইয়র্কার / স্লো / জোরে / লেগ স্পিন / অফ স্পিন — চাইপা ধর, ছাড়` : `Space ইয়র্কার · L স্লো · K জোরে · U লেগ স্পিন · I অফ স্পিন — চাইপা ধর, ছাড়`;
     }
     hint(e, t = 3) {
       ((j(`hint`).textContent = e),
@@ -10757,9 +10790,10 @@ var Y = (e, t, n, r) => ({
         this.add(ghost);
       }
     }
-    update(e) {
+    update(e_dt) {
       let { m: t } = this,
-        n = t.flight;
+        n = t.flight,
+        e = e_dt;
       if (
         (n !== this.flight &&
           (n && this.flight
@@ -10814,9 +10848,21 @@ var Y = (e, t, n, r) => ({
               : Math.min(this.trailLen, this.filled + 1)));
       } else if (t.phase === `bowl`) {
         let e = t.player(t.bowler);
-        e &&
-          (this.body.position.set(...t.inHand(e)),
-          this.body.quaternion.identity());
+        if (e) {
+          // In the hand while gathering; rides the windmill up and
+          // leaves from overhead at release (bowlPending ~0.38s).
+          this.bowlT = t.bowlPending ? (this.bowlT || 0) + e_dt : 0;
+          let p = Math.min(1, this.bowlT / 0.38),
+            s = p * p * (3 - 2 * p),
+            g = t.inHand(e),
+            r = t.inHand(e, !0);
+          this.body.position.set(
+            g[0] + (r[0] - g[0]) * s,
+            g[1] + (r[1] - g[1]) * s,
+            g[2] + (r[2] - g[2]) * s + Math.sin(p * Math.PI) * 0.22 * B(e.team),
+          );
+          this.body.quaternion.identity();
+        }
       }
       ((this.visibleNow = t.running && (!!n || t.phase === `bowl`)),
         (this.body.visible = this.visibleNow),

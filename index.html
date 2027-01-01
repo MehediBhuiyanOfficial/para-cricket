@@ -31,10 +31,10 @@
     <link rel="icon" href="./icon-para-cricket-20270102.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icon-para-cricket-180-20270102.png" />
     <link rel="manifest" href="./manifest-para-cricket-20270102.webmanifest" />
-    <script type="module" crossorigin src="./assets/index-para-courtfix-20270101.js?v=para-thumb-rules-20270102"></script>
+    <script type="module" crossorigin src="./assets/index-para-courtfix-20270101.js?v=para-bowl-fix-20270102"></script>
     <link rel="modulepreload" crossorigin href="./assets/peer-C56cfVkN.js" />
     <link rel="modulepreload" crossorigin href="./assets/three-BJ6mJbQQ.js" />
-    <link rel="stylesheet" crossorigin href="./assets/index-para-courtfix-20270101.css?v=para-thumb-rules-20270102" />
+    <link rel="stylesheet" crossorigin href="./assets/index-para-courtfix-20270101.css?v=para-bowl-fix-20270102" />
   </head>
   <body>
     <canvas id="view" aria-label="পাড়ার ক্রিকেট খেলার মাঠ"></canvas>
@@ -121,7 +121,7 @@
       </header>
       <div class="panel loading">
         <p id="load-text" role="status">মাঠ ঝাড়ু দিতেছি...</p>
-        <p id="build-stamp" style="opacity:.65;font-size:.8em">build ২০২৭-০১-০২-para-thumb-rules</p>
+        <p id="build-stamp" style="opacity:.65;font-size:.8em">build ২০২৭-০১-০২-para-bowl-fix</p>
         <div
           class="bar"
           role="progressbar"
@@ -537,13 +537,15 @@
         <div id="buttons">
           <button id="b-slog" type="button" aria-label="বড় শট">বড় শট</button
           ><button id="b-drop" type="button" aria-label="ডিফেন্স">ডিফেন্স</button
-          ><button id="b-clear" type="button" aria-label="ড্রাইভ">ড্রাইভ</button>
+          ><button id="b-clear" type="button" aria-label="ড্রাইভ">ড্রাইভ</button
+          ><button id="b-leg" type="button" aria-label="লেগ স্পিন">লেগ স্পিন</button
+          ><button id="b-off" type="button" aria-label="অফ স্পিন">অফ স্পিন</button>
         </div>
       </div>
       <div id="power" hidden><i></i></div>
       <p id="power-warn" role="alert" hidden></p>
       <p id="keys" hidden>
-        WASD: দৌড় · Space=ড্রাইভ/বল করো · K=বড় শট/জোরে বল · L=ডিফেন্স/স্লো বল (চাইপা ধর, ছাড়লে হবে) · Arrow: দিক ·
+        WASD: দৌড় · Space=ড্রাইভ/ইয়র্কার · K=বড় শট/জোরে বল · L=ডিফেন্স/স্লো বল · U=লেগ স্পিন · I=অফ স্পিন (চাইপা ধর, ছাড়লে হবে) · Arrow: দিক ·
         ১ থেকে ৮: চিল্লানি
       </p>
     </div>
@@ -553,11 +555,13 @@
         <section>
           <h3>বোলিং — তোর বল</h3>
           <p>
-            বোলিংয়ের সময় বাটন বদলায়: <b>বল করো</b> = স্বাভাবিক বল,
-            <b>স্লো বল</b> = আস্তে, ঠকানোর বল, <b>জোরে বল</b> = জোরে,
-            কিন্তু বেশি জোর মানেই বিপদ। বাটন চাইপা ধরলে power বাড়ে, ছাড়লে
-            বল পিচে বাউন্স খাইয়া ব্যাটারের দিকে যায়। চাইপা ধইরা ডানে-বামে
-            টানলে লাইন বদলায়।
+            বোলিংয়ের সময় ৫টা বাটন: <b>ইয়র্কার</b> = পায়ের কাছে ফুল বল,
+            <b>স্লো বল</b> = আস্তে, ঠকানোর বল, <b>জোরে বল</b> = জোরে ফুল বল,
+            <b>লেগ স্পিন</b> আর <b>অফ স্পিন</b> = বাউন্সের পর দুই দিকে ঘুরে।
+            বোলার দাগের (ক্রিজের) ভিতর থেকেই বল করে, বল হাতে থাকে,
+            হাত ঘুরাইয়া উপর থেকে ছাড়ে। বাটন চাইপা ধরলে power বাড়ে,
+            ছাড়লে বল পিচে বাউন্স খাইয়া ব্যাটারের দিকে যায়। চাইপা ধইরা
+            ডানে-বামে টানলে লাইন বদলায়।
           </p>
           <p>
             Power একদম ভরলে <b>নো-বল</b>: ব্যাটার +১ রান, বলটা গণনা হয় না,
@@ -614,8 +618,8 @@
             করছিল সে আগে নামে; আবার টাই হইলে আবার সুপার ওভার।
           </p>
           <p>
-            Keyboard: WASD দৌড় · Space ড্রাইভ/বল করো · K বড় শট/জোরে বল ·
-            L ডিফেন্স/স্লো বল · Arrow দিক
+            Keyboard: WASD দৌড় · Space ড্রাইভ/ইয়র্কার · K বড় শট/জোরে বল ·
+            L ডিফেন্স/স্লো বল · U লেগ স্পিন · I অফ স্পিন · Arrow দিক
           </p>
         </section>
       </div>
