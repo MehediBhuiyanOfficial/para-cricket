@@ -459,12 +459,12 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
       ],
       smash: [`ওরে ছক্কা রে!`, `বল তো ফাইট্টা গেল!`, `এইটা আমার ভাতিজা!`],
       out: [`এত জোরে মারে ক্যান?`, `বাতাসে নিয়া গেছে!`, `আউট! আমি নিজে দেখছি।`],
-      net: [`নেটে মারলে হইবো?`, `নেট কি তোর শত্রু?`],
+      net: [`স্টাম্পে মারলে হইবো?`, `স্টাম্প কি তোর শত্রু?`],
       in: [`বল দেখস না? চশমা ল!`, `দৌড়া রে, দৌড়া!`, `দারুণ জায়গায় ফালাইছে!`],
-      serve: [`সার্ভিসই তো পারস না!`, `বল হয় নাই, ঠিকই কইছে।`],
+      serve: [`বোলিংই তো পারস না!`, `বল হয় নাই, ঠিকই কইছে।`],
       roof: [`বাঁশ আন! বল চালে!`, `ওই বলের দাম আশি ট্যাকা!`],
-      long: [`কী খেলতাছে রে!`, `চা ঠান্ডা হইয়া গেল!`, `এই পয়েন্ট শেষ হইবো না?`],
-      serveSmash: [`সার্ভিসে ছক্কা মারে না রে!`],
+      long: [`কী খেলতাছে রে!`, `চা ঠান্ডা হইয়া গেল!`, `এই ওভার শেষ হইবো না?`],
+      serveSmash: [`বোলিংয়ে ছক্কা মারে না রে!`],
       dark: [`বিল দেয় নাই নাকি?`, `আগুনের কাছে আয় সবাই!`],
       over: [`কাইল আবার হইবো!`, `যা, ঘুমা এহন।`],
     },
@@ -481,16 +481,16 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
           `বল তো রোড ৭ পার হইছে!`,
           `এত জোরে মারে ক্যান?`,
         ],
-        net: [`নেটে মারলে হইবো?`, `নেট কি ভাড়া দেয় নাই?`],
+        net: [`স্টাম্পে মারলে হইবো?`, `স্টাম্প কি ভাড়া দেয় নাই?`],
         in: [
           `বল দেখেন নাই মামা?`,
           `দৌড়ান মামা, দৌড়ান!`,
           `দারুণ জায়গায় ফালাইছে!`,
         ],
-        serve: [`সার্ভিসই তো পারেন না!`, `বল হয় নাই, ঠিকই কইছে।`],
+        serve: [`বোলিংই তো পারেন না!`, `বল হয় নাই, ঠিকই কইছে।`],
         roof: [`আন্টির কাছে তিনটা জমছে!`, `ওই বলের দাম আশি ট্যাকা!`],
-        long: [`কী খেলতাছে রে!`, `মামা, চা তো ঠান্ডা!`, `এই পয়েন্ট শেষ হইবো না?`],
-        serveSmash: [`সার্ভিসে ছক্কা মারে না মামা!`],
+        long: [`কী খেলতাছে রে!`, `মামা, চা তো ঠান্ডা!`, `এই ওভার শেষ হইবো না?`],
+        serveSmash: [`বোলিংয়ে ছক্কা মারে না মামা!`],
         dark: [`খাড়ান, জেনারেটর ছাড়তাছি!`, `আবার লোডশেডিং!`],
         over: [`কাইল আবার হইবো!`, `যান, গেট লাগামু এহন।`],
       },
@@ -508,7 +508,7 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
         `আস্তে! আমার প্রেশার আছে!`,
         `কাইল তোগো আব্বারে কমু!`,
       ],
-      sorry: [`সরি আঙ্কেল!`, `আঙ্কেল, এক দান খেলেন?`, `আঙ্কেল, আর দুই পয়েন্ট!`],
+      sorry: [`সরি আঙ্কেল!`, `আঙ্কেল, এক দান খেলেন?`, `আঙ্কেল, আর দুই রান!`],
       generator: `জেনারেটর ছাড়ছে!`,
       ammu: [
         `{n}! উপরে আয়, ভাত দিছি!`,
@@ -524,7 +524,7 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
         `{n}! কাইল না তোর পরীক্ষা?`,
         `{n}! মাফলার পরছস?`,
       ],
-      reply: [`আইতাছি আম্মু! আর এক পয়েন্ট!`, `এইটাই শেষ দান, আম্মু!`],
+      reply: [`আইতাছি আম্মু! আর এক রান!`, `এইটাই শেষ দান, আম্মু!`],
       answer: `আইতাছি আম্মু!`,
       ok: [`পাঁচ মিনিট, কইলাম!`, `ভাত ঠান্ডা হইলে গরম কইরা দিমু না!`],
       angry: [`খাড়া, স্যান্ডেলটা কই!`],
@@ -533,12 +533,12 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
     power: { off: `যাহ্! কারেন্ট গেল!`, on: `আইছে রে! কারেন্ট আইছে!` },
     result: {
       out: `আউট!!`,
-      net: `নেটে!`,
+      net: `বোল্ড!`,
       roof: `বল টিনের চালে!`,
       serve: `বল হয় নাই!`,
-      win: `পয়েন্ট!`,
+      win: `রান!`,
       lose: `গেল রে!`,
-      smashWin: `ছক্কাে শেষ!`,
+      smashWin: `ছক্কায় শেষ!`,
       smashLose: `চাপ খাইলি!`,
     },
     over: {
@@ -555,7 +555,7 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
       stats: {
         smashes: `টা ছক্কা`,
         speed: `সবচেয়ে জোরে`,
-        rally: `মারের লম্বা rally`,
+        rally: `সবচেয়ে লম্বা ইনিংস`,
       },
       stamp: {
         zero: [`আন্ডা`, `খাওয়াইছি!`],
@@ -563,7 +563,7 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
         crush: [`ধুইয়া`, `দিছি!`],
         ammu: [`আম্মু ডাকছে,`, `তাও জিতছি!`],
         uncle: [`বাড়িওয়ালাও`, `চুপ!`],
-        smash: [`ছক্কাের`, `রাজা!`],
+        smash: [`ছক্কার`, `রাজা!`],
         usual: [`চা-সিঙাড়া`, `হেগো বিলে!`],
       },
     },
@@ -576,8 +576,8 @@ careerSave=(win,rally)=>{let c=careerLoad();c.played=(c.played||0)+1;win?(c.wins
     loading: [
       `মাঠ ঝাড়ু দিতেছি...`,
       `বাল্ব লাগাইতেছি...`,
-      `নেট টানটান করতেছি...`,
-      `চুন দিয়া দাগ দিতেছি...`,
+      `পিচে ক্রিজ আঁকতেছি...`,
+      `স্টাম্প বসাইতেছি...`,
       `চাচারে ডাকতেছি...`,
       `কুয়াশা নামতেছে...`,
     ],
@@ -1052,7 +1052,7 @@ var ir = class {
           !e.demo &&
             r === i &&
             r === e.target - 1 &&
-            n.hint(`সমান সমান! এহন ২ পয়েন্ট আগাইলে জিত`, 5);
+            n.hint(`সমান সমান! এহন রান আগাইলে জিত`, 5);
         }),
         e.on(`swing`, ({ player: n, kind: i }) => {
           (t.players.get(n.id)?.swing(i, i === `serve` ? 0 : A.contactLag),
@@ -2463,54 +2463,50 @@ async function to(e) {
   }
 }
 var no = 9.81,
-  ro = 6.8,
+  ro = 17,
   io = no / (ro * ro),
   ao = 0.04,
   z = 1 / 120;
 function oo(e, t) {
+  // Para cricket ball path: gravity + light drag + pitch bounce/roll.
+  // path.end stays the FIRST landing (rules), path continues bouncing.
   let [n, r, i] = e,
     [a, o, s] = t,
-    c = !1,
-    l = -1,
-    u = [n, r, i];
-  for (let e = 1; e < 1200; e++) {
-    let t = io * Math.hypot(a, o, s) * z;
-    ((a -= a * t), (o -= o * t + no * z), (s -= s * t));
-    let d = i;
-    if (
-      ((n += a * z),
-      (r += o * z),
-      (i += s * z),
-      !c &&
-        d !== 0 &&
-        d * i <= 0 &&
-        Math.abs(n) < 3.35 &&
-        r < 1.57 &&
-        (r > 1.5150000000000001
-          ? ((a *= 0.5), (s *= 0.45), (o = Math.max(o, 0.4)))
-          : ((c = !0),
-            (l = e * z),
-            (i = Math.sign(d) * 0.07),
-            (s = Math.sign(d) * 0.25),
-            (a *= 0.15),
-            (o = Math.min(o, 0) * 0.25))),
-      r <= ao)
-    ) {
-      ((r = ao), u.push(n, r, i));
-      break;
+    u = [n, r, i],
+    first = null,
+    bounceAt = -1;
+  for (let step = 1; step < 1200; step++) {
+    let drag = io * Math.hypot(a, o, s) * z;
+    ((a -= a * drag), (o -= o * drag + no * z), (s -= s * drag));
+    ((n += a * z), (r += o * z), (i += s * z));
+    if (r <= ao && o < 0) {
+      r = ao;
+      if (!first) { first = [n, r, i]; bounceAt = step * z; }
+      if (Math.abs(o) > 1.15) {
+        // tape-tennis bounce: lively up, friction slows horizontal travel
+        o = -o * 0.62; a *= 0.82; s *= 0.82;
+      } else {
+        // roll out briefly, then stop
+        o = 0; a *= 0.86; s *= 0.86;
+        if (Math.hypot(a, s) < 0.35 || step * z - bounceAt > 0.8) {
+          u.push(n, r, i); break;
+        }
+      }
     }
+    if (first && step * z - bounceAt > 0.85) { u.push(n, r, i); break; }
     u.push(n, r, i);
   }
-  return so(u, l);
+  return so(u, bounceAt, first);
 }
-function so(e, t = -1) {
+function so(e, t = -1, first = null) {
   let n = e.length / 3;
   return {
     points: Float32Array.from(e),
     count: n,
     duration: (n - 1) * z,
-    end: [e[e.length - 3], e[e.length - 2], e[e.length - 1]],
-    net: t,
+    end: first ?? [e[e.length - 3], e[e.length - 2], e[e.length - 1]],
+    bounce: t,
+    net: -1,
   };
 }
 function co(e, t, n) {
@@ -2558,42 +2554,17 @@ function uo(e, t, n, r) {
   return a;
 }
 var fo = {
-  clear: (e) => (e ? 0.72 : 0.95),
-  drop: (e) => (e ? -0.1 : 0.5),
-  serveLong: () => 1,
-  serveShort: () => 0.3,
+  clear: () => 0.52,
+  drop: () => 0.16,
+  serveLong: () => -0.03,
+  serveShort: () => 0.1,
 };
 function po(e, t, n, r, i, a) {
-  let o = t - e[0],
-    s = n - e[2],
-    c = Math.hypot(o, s),
-    l = (c * Math.abs(e[2])) / Math.abs(s),
-    u = e[1],
-    d = 1.6500000000000001 - a,
-    f,
-    p;
-  if (r === `smash` || r === `drive`) {
-    p = i;
-    let e = -1.1,
-      t = 0.3;
-    f = 0;
-    for (let n = 0; n < 18; n++)
-      ((f = (e + t) / 2), lo(u, p, f, l)[0] < c ? (e = f) : (t = f));
-    for (let e = 0; e < 80 && lo(u, p, f, l)[1] < d; e++)
-      ((f += 0.02), lo(u, p, f, l)[0] > c && (p = uo(u, c, f, l)));
-  } else {
-    ((f = fo[r](u > 1.7)), (p = 1));
-    let e = r === `drop` || r === `serveShort` ? 0.05 : 0.3;
-    for (
-      let t = 0;
-      t < 26 &&
-      !(
-        ((p = uo(u, c, f, l)) < 94 && lo(u, p, f, l)[1] >= d + e) ||
-        (f += 0.06) > 1.4
-      );
-      t++
-    );
-  }
+  // Aim at first landing only; no net to clear in cricket.
+  let o = t - e[0], s = n - e[2], c = Math.max(0.1, Math.hypot(o, s)), u = e[1];
+  let f = r === `smash` ? 0.34 : r === `drive` ? 0.1 : fo[r](u > 1.7);
+  let p = r === `smash` || r === `drive` ? Math.max(i, uo(u, c, f, c)) : uo(u, c, f, c);
+  p = Math.min(p, 42);
   let m = (Math.cos(f) * p) / c;
   return [o * m, Math.sin(f) * p, s * m];
 }
@@ -2999,8 +2970,8 @@ function gs(e, t) {
 var _s = ([e, t], n) => Math.max(n, Math.min(Math.min(e, t) + 2, n + 9));
 function ec(e) {
   let t=B(e.serving),r={};
-  for(let i of e.ids[e.serving]) r[i]=i===e.server?[0,t*5.15]:[-2.1,t*2.8];
-  for(let i of e.ids[cs(e.serving)]) r[i]=i===e.receiver?[0,-t*5.15]:[1.25,-t*4.55];
+  for(let i of e.ids[e.serving]) r[i]=i===e.server?[0,t*5.15]:[-2.6,t*1.8];
+  for(let i of e.ids[cs(e.serving)]) r[i]=i===e.receiver?[0,-t*5.15]:[2.6,-t*1.8];
   return r;
 }
 var tc = [0, 0, 0],
@@ -3362,16 +3333,11 @@ function cc(e, t, n, r, i) {
   let a = fs(e.size),
     o = B(e.team);
   if (i) {
-    let n = -o * ms(e.court);
+    // Bowling: bounce on the pitch in front of the batter/stumps.
     return {
       launch: t === `drop` ? `serveShort` : `serveLong`,
-      x: n * 1.32 + C(r.ax, -1, 1) * 0.95,
-      depth:
-        t === `drop`
-          ? 2.5
-          : e.size === 1
-            ? w(3.4, 6.15, r.pw)
-            : w(3.2, H.longServiceDoubles - 0.44, r.pw),
+      x: C(r.ax, -1, 1) * 1.55,
+      depth: t === `drop` ? w(3.1, 4.1, r.pw) : w(3.9, 5.45, r.pw),
     };
   }
   let s = t === `smash` && n.y < 1.75 ? `drive` : t;
@@ -3382,10 +3348,10 @@ function cc(e, t, n, r, i) {
         ? r.ax * (a - 0.28)
         : C(n.x * 0.55, 0.6 - a, a - 0.6),
     depth: {
-      clear: w(2.9, 6, r.pw) + r.ad * 0.45,
-      drop: 1.5 + r.ad * 0.55,
-      smash: 4.3 + r.ad * 1.5,
-      drive: w(3.2, 5.2, r.pw) + r.ad * 0.6,
+      clear: w(3.2, 6.3, r.pw) + r.ad * 0.45,
+      drop: 1.8 + r.ad * 0.55,
+      smash: w(5.6, 7.4, r.pw) + r.ad * 0.8,
+      drive: w(3.6, 5.8, r.pw) + r.ad * 0.6,
     }[s],
   };
 }
@@ -3687,7 +3653,7 @@ var uc = { selfId: `me`, isHost: !0, online: !1, broadcast() {}, toHost() {} },
     }
     inHand(e) {
       let t = B(e.team);
-      return [e.x + t * -0.1, 1.02, e.z - t * 0.5];
+      return [e.x - t * 0.08, 1.72, e.z - t * 0.42];
     }
     update(e) {
       if (this.running) {
@@ -3701,10 +3667,6 @@ var uc = { selfId: `me`, isHost: !0, online: !1, broadcast() {}, toHost() {} },
       let n = t.t,
         r = t.path;
       ((t.t += e * this.pace),
-        r.net > 0 &&
-          n < r.net &&
-          t.t >= r.net &&
-          this.emit(`net`, { x: V(t, r.net, this.tmp)[0] }),
         n < r.duration &&
           t.t >= r.duration &&
           this.emit(`landed`, { at: [...r.end], roof: t.roof }));
@@ -6431,7 +6393,7 @@ void main() {
         ));
     }
     impact(e, kind) {
-      // Golden flash at racket-shuttle contact; smash bigger.
+      // Golden flash at bat-ball contact; smash bigger.
       // Low quality: flash only. Medium/high add sparks + ring.
       let smash = kind === `smash`,
         sparks = sd[this.quality]?.impactSparks ?? 0;
@@ -7194,46 +7156,11 @@ void main() {
       },
     ],
     serve: [
-      {
-        t: 0,
-        hand: [-0.46, 0.92, -0.2],
-        dir: [-0.3, 0.1, -0.94],
-        palm: [0.7, 0, 0.7],
-        twist: -0.45,
-        lean: 0.12,
-      },
-      {
-        t: 0.3,
-        hand: [-0.42, 0.68, 0.06],
-        dir: [-0.3, -0.9, -0.2],
-        palm: [0.4, -0.2, 0.9],
-        twist: -0.2,
-        lean: 0.16,
-      },
-      {
-        t: 0.5,
-        hand: [-0.24, 0.78, 0.44],
-        dir: [-0.2, -0.4, 0.9],
-        palm: [0.1, 0.9, 0.4],
-        twist: 0.05,
-        lean: 0.16,
-      },
-      {
-        t: 0.75,
-        hand: [-0.02, 1.36, 0.46],
-        dir: [0.1, 0.9, 0.4],
-        palm: [0, 0.4, -0.9],
-        twist: 0.3,
-        lean: 0.04,
-      },
-      {
-        t: 1,
-        hand: [0.12, 1.56, 0.26],
-        dir: [0.3, 0.9, -0.2],
-        palm: [-0.3, -0.2, -0.9],
-        twist: 0.34,
-        lean: 0,
-      },
+      { t: 0, hand: [-0.48, 1.0, -0.28], dir: [-0.3, -0.75, -0.55], palm: [0.7, 0, 0.7], twist: -0.55, lean: 0.08 },
+      { t: 0.28, hand: [-0.44, 1.62, -0.34], dir: [-0.15, 0.75, -0.62], palm: [0.5, 0.2, 0.8], twist: -0.35, lean: -0.18 },
+      { t: 0.5, hand: [-0.22, 2.08, 0.02], dir: [0.02, 0.98, 0.18], palm: [0, 0.1, 1], twist: 0.05, lean: -0.08 },
+      { t: 0.72, hand: [-0.02, 1.78, 0.48], dir: [0.12, 0.25, 0.96], palm: [0, 0.75, 0.4], twist: 0.38, lean: 0.24 },
+      { t: 1, hand: [0.18, 1.05, 0.42], dir: [0.35, -0.72, 0.55], palm: [-0.4, -0.5, -0.6], twist: 0.45, lean: 0.34 },
     ],
   },
   cm = { clear: 0.5, smash: 0.48, drop: 0.5, under: 0.5, serve: 0.5 },
@@ -7287,7 +7214,7 @@ void main() {
     cheer(e) {
       this.happy = Math.max(this.happy, e);
     }
-    // Point-win celebrations (court17): 0 jump, 1 fist pump,
+    // Wicket/run celebrations (court17): 0 jump, 1 fist pump,
     // 2 spin dance, 3 racket raise. Random, never same twice in a
     // row for one player; salt makes teammates differ.
     celebrate(e = 1.5, salt = 0) {
@@ -7600,7 +7527,7 @@ void main() {
               palm: [0, 0, 1],
               ldir: [1, -0.2, 0],
             },
-            // 1 fist pump: racket fist pumps, other arm down
+            // 1 fist pump: bat fist pumps, other arm down
             {
               r: [-0.34, 1.6 + pump * 0.36, 0.3],
               l: [0.34, 0.92, 0.1],
@@ -7616,7 +7543,7 @@ void main() {
               palm: [0, 0, 1],
               ldir: [1, -0.2, 0],
             },
-            // 3 racket raise: racket straight up, fist at chest
+            // 3 bat raise: bat straight up, fist at chest
             {
               r: [-0.2, 2.02 + Math.sin(cp * Math.PI * 2) * 0.03, 0.18],
               l: [0.36, 1.25, 0.3],
@@ -8411,7 +8338,7 @@ var ig = class extends se {
     }
     makeSwingTrail() {
       // Trail renderer (court24): a short additive ribbon behind the
-      // racket head while swinging. Off on low quality, 8/12 points
+      // bat blade while swinging. Off on low quality, 8/12 points
       // on medium/high, one draw call per player.
       let len = pg().swingTrail;
       if (!len) return;
@@ -8446,7 +8373,7 @@ var ig = class extends se {
         this.racket.localToWorld(tip);
         this.worldToLocal(tip);
         if (!this.wasSwinging) {
-          // seed history at the racket head so the ribbon never
+          // seed history at the bat blade so the ribbon never
           // streaks in from the player's feet / last swing
           for (let h of this.swingHist) h.copy(tip);
           this.swingFilled = 1;
@@ -8842,7 +8769,7 @@ function baliPlace() {
   let sandMat = new m({ map: sandTex, roughness: 1 }),
     pileMat = new m({ color: `#c2a273`, roughness: 1 }),
     chalkMat = new m({ color: `#e8e2d2`, roughness: 0.95 }),
-    bambooMat = new m({ color: `#9a8a55`, roughness: 0.85 }),
+    bambooMat = new m({ color: `#343a40`, roughness: 0.45, metalness: 0.65 }),
     stoneMat = new m({ color: `#7d7668`, roughness: 1 }),
     grassMat = new m({ color: `#44583a`, roughness: 1 }),
     add = (geo, mat, shadow = !0) => {
@@ -8894,9 +8821,9 @@ function baliPlace() {
   }
   add(et(stones), stoneMat);
   add(et(grass), grassMat, !1);
-  // bamboo net poles + tall bulb pole, merged
+  // metal light pole, merged
   let bamboo = [];
-  // Para Cricket: bamboo net poles removed
+  // Para Cricket: metal light pole only, no bamboo/net poles
   bamboo.push(new it(0.05, 0.07, 4.9, 8).rotateZ(0.035).translate(-4.9, 2.45, -3.4));
   bamboo.push(new it(0.03, 0.03, 1.1, 6).rotateZ(Math.PI / 2.3).translate(-4.55, 4.72, -3.4));
   add(et(bamboo), bambooMat);
@@ -8960,7 +8887,7 @@ function pukurPlace() {
     earthTex = gh(512, 512, (c) => {
       // DRY packed earth court (approved sample): light brown-grey matte,
       // dust grain, fine cracks, dry leaves, dusty footprints. No wet mud,
-      // no puddles — nobody plays badminton in wet clay.
+      // no puddles — nobody plays cricket in wet clay.
       c.fillStyle = `#7d6f58`;
       c.fillRect(0, 0, 512, 512);
       for (let i = 0; i < 120; i++) {
@@ -9070,7 +8997,7 @@ function pukurPlace() {
   let earthMat = new m({ map: earthTex, roughness: 1 }),
     waterMat = new m({ map: waterTex, color: `#a8c8c4`, roughness: 0.08, metalness: 0.15, envMapIntensity: 1.3 }),
     chalkMat = new m({ color: `#dfe8dd`, roughness: 0.95 }),
-    bambooMat = new m({ color: `#6f6242`, roughness: 0.85 }),
+    bambooMat = new m({ color: `#343a40`, roughness: 0.45, metalness: 0.65 }),
     stoneMat = new m({ color: `#4d554e`, roughness: 0.9 }),
     reedMat = new m({ color: `#2e4d38`, roughness: 1 }),
     trunkMat = new m({ color: `#33291d`, roughness: 1 }),
@@ -9236,9 +9163,9 @@ function pukurPlace() {
     );
   }
   add(et(reeds), reedMat, !1);
-  // bamboo net poles + bulb pole on the RIGHT bank (bali's is left-back)
+  // metal light pole on the RIGHT bank
   let bamboo = [];
-  // Para Cricket: bamboo net poles removed
+  // Para Cricket: metal light pole only, no bamboo/net poles
   bamboo.push(new it(0.05, 0.07, 4.9, 8).rotateZ(-0.035).translate(5.1, 2.45, 3.4));
   bamboo.push(new it(0.03, 0.03, 1.1, 6).rotateZ(-Math.PI / 2.3).translate(4.75, 4.72, 3.4));
   // ghat mooring posts
@@ -9444,7 +9371,7 @@ function chhadPlace(qualityId) {
     wallMat = new m({ map: wallTex, bumpMap: wallTex, bumpScale: 0.4, roughness: 0.92 }),
     copingMat = new m({ color: `#b3aa9a`, roughness: 0.52, envMapIntensity: 1.05 }),
     chalkMat = new m({ color: `#ece7da`, roughness: 0.95 }),
-    bambooMat = new m({ color: `#9a8a55`, roughness: 0.85 }),
+    bambooMat = new m({ color: `#343a40`, roughness: 0.45, metalness: 0.65 }),
     darkMat = new m({ color: `#23272c`, roughness: 0.3, metalness: 0.65, envMapIntensity: 1.45 }),
     brickMat = new m({ color: `#7d5142`, roughness: 1 }),
     potMat = new m({ color: `#96543c`, roughness: 0.95 }),
@@ -9513,9 +9440,9 @@ function chhadPlace(qualityId) {
     new it(0.055, 0.055, 0.07, 8).translate(-5.6, 0.74, -8.3),
   ]), darkMat);
   add(box(2.45, 0.16, 2.45, -5.6, 0.42, -9.6), brickMat);
-  // bamboo net poles + tall bulb pole + string-light poles, merged
+  // metal light/string poles, merged
   let bamboo = [];
-  // Para Cricket: bamboo net poles removed
+  // Para Cricket: metal light pole only, no bamboo/net poles
   bamboo.push(new it(0.05, 0.07, 4.9, 8).rotateZ(0.035).translate(-4.9, 2.45, -3.4));
   bamboo.push(new it(0.03, 0.03, 1.1, 6).rotateZ(Math.PI / 2.3).translate(-4.55, 4.72, -3.4));
   bamboo.push(new it(0.045, 0.06, 3.7, 8).translate(-6.9, 1.85, -7.2));
@@ -10461,7 +10388,7 @@ var Y = (e, t, n, r) => ({
         )),
         (this.trail.frustumCulled = !1),
         this.add(this.body, this.trail));
-      // Motion blur (court27): translucent ghost shuttles trailing a
+      // Motion blur (court27): translucent ghost balls trailing a
       // fast shot only — no full-screen post pass, so no ghosting of
       // the whole scene and no phone-speed cost beyond 0/2/3 draws.
       for (let gi = 0; gi < (quality?.motionGhosts ?? 0); gi++) {
@@ -10509,9 +10436,9 @@ var Y = (e, t, n, r) => ({
             this.b[1] - this.a[1],
             this.b[2] - this.a[2],
           ),
-          // Orientation: cork leads, skirt trails. Frame-rate independent
+          // Orientation: tape ball spin. Frame-rate independent
           // slerp — a visible flip just after the hit, then stiff tracking
-          // with a slight lag over the apex, like a real shuttle tumbling.
+          // with a slight lag over the apex, like a tape ball spinning.
           this.dir.lengthSq() > 1e-6 &&
             this.body.quaternion.slerp(
               this.q.setFromUnitVectors(o_, this.dir.normalize()),
@@ -10806,7 +10733,7 @@ var Y = (e, t, n, r) => ({
       (e.updateMatrixWorld(!0),
         e.traverse((e) => {
           let n = e;
-          // Para Cricket: badminton net removed entirely
+          // Para Cricket: no net mesh
           if (n.name === `net` || n.parent?.name === `net`) n.visible = !1;
           // Para Cricket: court lines are vertex colours on ground_court
           if (n.isMesh && n.name === `ground_court` && n.material) {
@@ -10816,7 +10743,7 @@ var Y = (e, t, n, r) => ({
             n.material.color?.set?.(`#6b5a43`);
             n.material.needsUpdate = !0;
           }
-          // Para Cricket: cut net bamboo posts + net top cord out of the
+          // Para Cricket: cut net posts + net top cord out of the
           // merged posts mesh (bulb poles/wires stay)
           if (n.isMesh && n.name === `posts` && n.geometry?.index) {
             let pos = n.geometry.attributes.position,
@@ -10840,6 +10767,7 @@ var Y = (e, t, n, r) => ({
             }
             n.geometry = n.geometry.clone();
             n.geometry.setIndex(keep);
+            if (n.material) { n.material = n.material.clone(); n.material.color?.set?.(`#343a40`); n.material.roughness = 0.45; n.material.metalness = 0.65; }
           }
           (/^bulb_\d/.test(e.name) && t.push(e.getWorldPosition(new b())),
             n.isMesh &&
@@ -10966,7 +10894,39 @@ var Y = (e, t, n, r) => ({
         this.clay.push(ground);
         this.floor();
       }
-      // Para Cricket: stumps + bails at both ends (gameplay unchanged)
+      // Para Cricket: pitch + creases in EVERY place/mode.
+      if (!e.getObjectByName(`para_pitch`)) {
+        let tex = gh(512, 1024, (c) => {
+          let W = 512, H = 1024;
+          c.fillStyle = `#c8a468`; c.fillRect(0, 0, W, H);
+          let seed = 24680, rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+          for (let i = 0; i < 900; i++) {
+            c.fillStyle = rnd() < 0.5 ? `rgba(150,112,62,${0.12 + rnd() * 0.2})` : `rgba(226,190,128,${0.12 + rnd() * 0.2})`;
+            c.beginPath(); c.ellipse(rnd() * W, rnd() * H, 4 + rnd() * 34, 2 + rnd() * 12, rnd() * 3, 0, 7); c.fill();
+          }
+          c.strokeStyle = `rgba(255,252,240,0.94)`; c.lineWidth = 7; c.lineCap = `round`;
+          let yFor = (z) => ((z + 6.2) / 12.4) * H, xFor = (x) => ((x + 1.3) / 2.6) * W;
+          for (let end of [-1, 1]) {
+            // bowling crease through stumps + popping crease in front
+            for (let z of [end * 5.8, end * 4.55]) {
+              c.beginPath(); c.moveTo(xFor(-1.32), yFor(z)); c.lineTo(xFor(1.32), yFor(z)); c.stroke();
+            }
+            // return creases
+            for (let x of [-1.32, 1.32]) {
+              c.beginPath(); c.moveTo(xFor(x), yFor(end * 4.55)); c.lineTo(xFor(x), yFor(end * 6.15)); c.stroke();
+            }
+          }
+        });
+        let pitch = new n(
+          new ee(2.6, 12.4).rotateX(-Math.PI / 2).translate(0, 0.055, 0),
+          new m({ map: tex, bumpMap: tex, bumpScale: 0.25, roughness: 1, polygonOffset: !0, polygonOffsetFactor: -2 }),
+        );
+        pitch.name = `para_pitch`;
+        pitch.receiveShadow = !0;
+        pitch.renderOrder = 2;
+        e.add(pitch);
+      }
+      // Para Cricket: stumps + bails at both ends
       if (!e.getObjectByName(`para_stumps`)) {
         let stumpMat = new m({ color: `#e8c33c`, roughness: 0.55, emissive: `#7a5a00`, emissiveIntensity: 0.35 }),
           bits = [];
@@ -11033,9 +10993,7 @@ var Y = (e, t, n, r) => ({
       if (kind && kind !== `serve`)
         this.atmosphere.impact(this.shuttle.at, kind);
     }
-    shakeNet(e) {
-      this.net?.hit(e);
-    }
+    shakeNet() {}
     landed(e, t) {
       if (t) {
         let e = this.shuttle.leave();
@@ -11069,7 +11027,7 @@ var Y = (e, t, n, r) => ({
       (this.marks.update(this.shuttle.at, this.shuttle.visibleNow),
         this.scenery?.update(e, this.time, n),
         this.lamplight(e),
-        this.net?.update(e, this.time),
+        
         this.sandalFlight(e),
         (this.breath -= e) < 0 &&
           this.players.size &&
